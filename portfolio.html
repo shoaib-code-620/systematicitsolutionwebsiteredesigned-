@@ -1251,6 +1251,7 @@ html{scroll-behavior:auto}
 .pp-seo .label{color:var(--teal-lt)}.pp-seo .pp-head p{color:#b8b2c2}
 .pp-stack{position:relative}
 .pp-slot{position:relative;margin-bottom:clamp(28px,4vw,56px)}.pp-slot:last-child{margin-bottom:0}
+@media(max-width:1000px){.pp-slot{margin-bottom:0}.pp-slot>.pp-s{position:sticky;top:var(--st,84px)}.pp-slot:last-child{height:auto!important}}
 @media(min-width:1001px){.pp-slot{height:100vh;height:100svh;margin-bottom:0}.pp-slot:last-child{height:auto}.pp-slot>.pp-s{position:sticky;top:var(--st,96px)}}
 .pp-s{position:relative;display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(24px,3.4vw,54px);padding:clamp(26px,3.2vw,48px);border-radius:36px;background:#1b1622;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 -30px 60px -30px rgba(0,0,0,.6);transform-origin:50% 0;will-change:transform}
 .pp-s .no{position:absolute;right:34px;top:26px;font:500 12px var(--mono);letter-spacing:.14em;color:#7d7788}
@@ -1478,7 +1479,12 @@ if(window.gsap&&window.ScrollTrigger){gsap.registerPlugin(ScrollTrigger);
     mm.add('(min-width:1001px)',()=>{const slots=$$('.pp-slot');
       slots.forEach((sl,i)=>{const card=$('.pp-s',sl),next=slots[i+1];if(!next)return;
         gsap.to(card,{scale:.9,transformOrigin:'50% 0',ease:'none',scrollTrigger:{trigger:next,start:'top 88%',end:'top '+(96+(i+1)*15)+'px',scrub:true}});});});
-    mm.add('(max-width:1000px)',()=>{$$('.pp-slot').forEach(sl=>{const card=$('.pp-s',sl);gsap.from(card,{y:70,opacity:0,duration:1,ease:'expo.out',clearProps:'transform,opacity',scrollTrigger:{trigger:sl,start:'top 90%',once:true}});});});
+    mm.add('(max-width:1000px)',()=>{const slots=$$('.pp-slot');
+      const lay=()=>{const vh=innerHeight;slots.forEach((sl,i)=>{const c=$('.pp-s',sl),h=c.offsetHeight;const st=h+100>vh?Math.round(vh-h-14):84+i*10;sl.style.setProperty('--st',st+'px');sl.style.height=(h+Math.round(vh*.55))+'px';sl.dataset.st=st;});};
+      lay();ScrollTrigger.addEventListener('refreshInit',lay);
+      slots.forEach((sl,i)=>{const c=$('.pp-s',sl),next=slots[i+1];if(!next)return;
+        gsap.to(c,{scale:.93,transformOrigin:'50% 100%',ease:'none',scrollTrigger:{trigger:next,start:'top 90%',end:()=>'top '+(+next.dataset.st)+'px',scrub:true,invalidateOnRefresh:true}});});
+      return()=>{ScrollTrigger.removeEventListener('refreshInit',lay);slots.forEach(sl=>{sl.style.height='';sl.style.removeProperty('--st');});};});
   }
 }
 })();
