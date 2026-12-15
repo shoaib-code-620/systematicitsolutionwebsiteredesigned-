@@ -2351,10 +2351,10 @@ footer .ft-big,footer .ft-big:hover{font-size:8.4vw;font-weight:600;white-space:
     const COL=['#f99d4e','#ee7a5f','#e93b6e','#19a9b0','#ffffff','#3b3544'],TYPES=['f','in','@','P','ig','star','ring','plus','dot','hex','star','f','in'];
     const items=[],P={x:0,y:0,px:0,py:0,vx:0,vy:0,in:false,grab:null};let lastSpawn=0;
     const rnd=(a,b)=>a+Math.random()*(b-a);
-    function spawn(x,y){const r=rnd(17,32);if(items.length>=84)items.shift();items.push({x,y,vx:rnd(-1.6,1.6)+P.vx*.15,vy:rnd(0,1.5),r,t:TYPES[Math.floor(Math.random()*TYPES.length)],c:COL[Math.floor(Math.random()*COL.length)],rot:rnd(0,6.28),vr:rnd(-.05,.05)});}
+    function spawn(x,y){const r=rnd(17,32);if(items.length>=84)items.shift();items.push({x,y,vx:rnd(-1.6,1.6)+P.vx*.15,vy:rnd(0,1.5),r,t:TYPES[Math.floor(Math.random()*TYPES.length)],c:COL[Math.floor(Math.random()*COL.length)],rot:rnd(0,6.28),vr:rnd(-.05,.05),rest:0});}
     const rr=(x,y,w,h,r)=>{ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();};
     function poly(n,r,rot){ctx.beginPath();for(let i=0;i<n;i++){const a=rot+i/n*6.2832;ctx[i?'lineTo':'moveTo'](Math.cos(a)*r,Math.sin(a)*r);}ctx.closePath();}
-    function draw(it){const r=it.r,light=it.c==='#ffffff';ctx.save();ctx.translate(it.x,it.y);ctx.rotate(it.rot);ctx.fillStyle=it.c;ctx.strokeStyle=it.c;
+    function draw(it){const r=it.r,light=it.c==='#ffffff';ctx.save();ctx.globalAlpha=it.a===undefined?1:Math.max(0,it.a);ctx.translate(it.x,it.y);ctx.rotate(it.rot);ctx.fillStyle=it.c;ctx.strokeStyle=it.c;
       if(it.t==='ring'){ctx.lineWidth=r*.3;ctx.beginPath();ctx.arc(0,0,r*.8,0,6.2832);ctx.stroke();}
       else if(it.t==='star'){ctx.beginPath();for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,k=i%2?r*.45:r;ctx[i?'lineTo':'moveTo'](Math.cos(a)*k,Math.sin(a)*k);}ctx.closePath();ctx.fill();}
       else if(it.t==='plus'){const w=r*.36;ctx.fillRect(-r*.9,-w,r*1.8,w*2);ctx.fillRect(-w,-r*.9,w*2,r*1.8);}
@@ -2364,18 +2364,22 @@ footer .ft-big,footer .ft-big:hover{font-size:8.4vw;font-weight:600;white-space:
         else if(it.t!=='dot'){ctx.font='700 '+(it.t==='in'?r*.9:r*1.15)+'px "Outfit",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(it.t,0,r*.06);}}
       ctx.restore();}
     function step(){
+      const nb=big.getBoundingClientRect().bottom-foot.getBoundingClientRect().top,now=performance.now();
       for(let s=0;s<2;s++){
         for(const it of items){
+          if(it.dy){const k=Math.min(1,(now-it.dy)/450);it.a=1-k;it.y+=2.2*(k>0?1:0);continue;}
           if(P.grab===it){const dx=P.x-it.x,dy=P.y-it.y;it.vx=dx*.45;it.vy=dy*.45;it.x+=it.vx;it.y+=it.vy;continue;}
           it.vy+=.34;it.x+=it.vx;it.y+=it.vy;it.vx*=.997;it.rot+=it.vr;it.vr*=.985;
           if(it.x<it.r){it.x=it.r;it.vx*=-.5;}if(it.x>W-it.r){it.x=W-it.r;it.vx*=-.5;}
           if(it.y>H-it.r-2){it.y=H-it.r-2;it.vy*=-.32;it.vx*=.93;it.vr+=it.vx*.004;if(Math.abs(it.vy)<.6)it.vy=0;}
+          if(it.y-it.r*.6<nb){if(!it.rest)it.rest=now;else if(now-it.rest>1500)it.dy=now;}else it.rest=0;if(it.y<it.r){it.y=it.r;if(it.vy<0)it.vy=0;}
           if(P.in&&!P.grab){const dx=it.x-P.x,dy=it.y-P.y,d=Math.hypot(dx,dy)||1,R=it.r+38;if(d<R){const f=(R-d)*.06;it.vx+=dx/d*f+P.vx*.05;it.vy+=dy/d*f+P.vy*.05;it.vr+=P.vx*.002;}}
         }
-        for(let i=0;i<items.length;i++)for(let j=i+1;j<items.length;j++){const a=items[i],b=items[j],dx=b.x-a.x,dy=b.y-a.y,m=a.r+b.r,d2=dx*dx+dy*dy;if(d2>=m*m||!d2)continue;
+        for(let i=0;i<items.length;i++)for(let j=i+1;j<items.length;j++){const a=items[i],b=items[j];if(a.dy||b.dy)continue;const dx=b.x-a.x,dy=b.y-a.y,m=a.r+b.r,d2=dx*dx+dy*dy;if(d2>=m*m||!d2)continue;
           const d=Math.sqrt(d2),nx=dx/d,ny=dy/d,o=(m-d)/2;a.x-=nx*o;a.y-=ny*o;b.x+=nx*o;b.y+=ny*o;
           const rv=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;if(rv<0){const j2=-rv*.62;a.vx-=nx*j2;a.vy-=ny*j2;b.vx+=nx*j2;b.vy+=ny*j2;}}
       }
+      for(let i=items.length-1;i>=0;i--)if(items[i].dy&&performance.now()-items[i].dy>450)items.splice(i,1);
       ctx.clearRect(0,0,W,H);items.forEach(draw);P.vx*=.8;P.vy*=.8;
     }
     function loop(){if(!on){raf=0;return;}step();raf=requestAnimationFrame(loop);}
