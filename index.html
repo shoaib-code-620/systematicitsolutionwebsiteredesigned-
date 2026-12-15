@@ -1181,6 +1181,8 @@ html[data-theme=dark] .hero .stat-row span,html[data-theme=dark] .hero small,htm
 main section.off *,main section.off *::before,main section.off *::after,footer.off *{animation-play-state:paused!important}
 @media(max-width:900px){.grain{display:none}}
 @media(prefers-reduced-motion:reduce){.grain{display:none}}
+html.unified main section.marquee{background-color:#111013!important}
+@media(max-width:760px){.g-lab,.g-lab.hq{font-size:11px!important;padding:5px 10px!important}.globe-host{height:min(70vh,560px);min-height:420px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -2000,7 +2002,7 @@ main section.off *,main section.off *::before,main section.off *::after,footer.o
     tl.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.1})));
     const d=new THREE.Mesh(new THREE.SphereGeometry(.026,12,12),new THREE.MeshBasicMaterial({color:col}));const h=new THREE.Mesh(new THREE.SphereGeometry(.07,12,12),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.3,blending:ADD,depthWrite:false}));tl.add(d);return{d,h,r,sp};});
 
-  function size(){const w=host.clientWidth,h=host.clientHeight;R.setPixelRatio(PX);R.setSize(w,h,false);cam.aspect=w/h;cam.position.z=w/h<.9?4.4:3.12;cam.updateProjectionMatrix();}
+  function size(){const w=host.clientWidth,h=host.clientHeight;R.setPixelRatio(PX);R.setSize(w,h,false);cam.aspect=w/h;cam.position.z=Math.max(3.12,.98/(.344*Math.min(w/h,1.2)));cam.updateProjectionMatrix();}
   size();addEventListener('resize',size);
 
   const base=(-90-(-98))*Math.PI/180;let drag=false,lx=0,ly=0,offY=0,offX=0,mx=0,my=0;
@@ -2679,13 +2681,13 @@ main section.off *,main section.off *::before,main section.off *::after,footer.o
     function build(force){const was=root.classList.contains('unified');root.classList.remove('unified');
       const secs=secsOf(),cols=secs.map(colOf),ys=secs.map(yOf),H=Math.max(document.documentElement.scrollHeight,document.body.scrollHeight),F=Math.min(300,innerHeight*.34);
       let cur=cols[0];const st=[cur+' 0px'];
-      for(let i=1;i<secs.length;i++){if(cols[i]===cur)continue;st.push(cur+' '+Math.round(ys[i]-F/2)+'px',cols[i]+' '+Math.round(ys[i]+F/2)+'px');cur=cols[i];}
+      for(let i=1;i<secs.length;i++){if(cols[i]===cur)continue;const sm=secs[i].classList.contains('marquee')||secs[i-1].classList.contains('marquee'),f=sm?0:Math.min(F,.45*Math.min(secs[i].offsetHeight,secs[i-1].offsetHeight));st.push(cur+' '+Math.round(ys[i]-f/2)+'px',cols[i]+' '+Math.round(ys[i]+f/2)+'px');cur=cols[i];}
       st.push(cur+' '+H+'px');const g='linear-gradient(to bottom,'+st.join(',')+')',sig=g+H;
       fx.style.height=H+'px';if(sig!==lastSig||force){fx.style.background=g;lastSig=sig;}
       root.classList.add('unified');}
-    window.__bgBuild=()=>build(true);build(true);
+    window.__bgBuild=()=>{};fx.remove();
     let bt;const later=()=>{clearTimeout(bt);bt=setTimeout(build,200);};
-    ScrollTrigger.addEventListener('refresh',later);addEventListener('resize',later);addEventListener('load',later);
+    
     /* particle field */
     if(reduce)return;
     const cv=document.createElement('canvas');cv.id='fxp';cv.setAttribute('aria-hidden','true');document.body.prepend(cv);
