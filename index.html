@@ -251,7 +251,7 @@ body.has-cursor,body.has-cursor a,body.has-cursor button,body.has-cursor label,b
 .m-draw{fill:none;stroke:url(#mg);stroke-width:3.5;stroke-linecap:round}
 .m-node{fill:var(--paper);stroke:var(--ink);stroke-width:1.5}
 .m-lab{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;fill:var(--mute)}
-@media(max-width:900px){.m-pin{grid-template-columns:1fr;gap:0;padding-top:96px}.m-right{height:34vh}.m-steps{height:270px;margin-top:20px}.m-n{font-size:5rem}}
+@media(max-width:900px){.m-pin{grid-template-columns:1fr;gap:0;padding-top:104px;align-content:start}.m-right{height:auto;margin:6px -12px 0}.m-right svg{width:100%;height:auto;max-height:none}.m-lab{font-size:19px}.m-node{stroke-width:3}.m-steps{height:270px;margin-top:20px}.m-n{font-size:5rem}}
 
 /* ---------- proof ---------- */
 .proof{background:var(--blush);padding:clamp(80px,12vw,160px) 0}
@@ -2285,19 +2285,20 @@ html.unified main section.marquee{background-color:#111013!important}
 
   /* ===== effects 3 + 14: pinned lifecycle + SVG path draw ===== */
   (function(){
+    const mob=innerWidth<=900,svgEl=$('.m-right svg');if(mob){const D='M50 150 C 130 30, 190 30, 250 150 S 370 270, 450 150 S 570 30, 650 150';svgEl.setAttribute('viewBox','0 0 700 320');$$('.m-track,.m-draw').forEach(x=>x.setAttribute('d',D));}
     const steps=$$('.m-step'),n=steps.length,draw=$('.m-draw'),len=draw.getTotalLength(),g=$('.m-nodes'),ns='http://www.w3.org/2000/svg';
     const nodes=steps.map((_,i)=>{const pt=draw.getPointAtLength(len*i/(n-1));
-      const c=document.createElementNS(ns,'circle');c.setAttribute('cx',pt.x);c.setAttribute('cy',pt.y);c.setAttribute('r',9);c.setAttribute('class','m-node');
-      const t=document.createElementNS(ns,'text');t.setAttribute('x',pt.x+(pt.x>200?-18:18));t.setAttribute('y',pt.y+4);t.setAttribute('text-anchor',pt.x>200?'end':'start');t.setAttribute('class','m-lab');t.textContent=STAGES[i][2];
+      const c=document.createElementNS(ns,'circle');c.setAttribute('cx',pt.x);c.setAttribute('cy',pt.y);c.setAttribute('r',mob?15:9);c.setAttribute('class','m-node');
+      const t=document.createElementNS(ns,'text');if(mob){t.setAttribute('x',pt.x+(i==0?-14:i==n-1?14:0));t.setAttribute('y',pt.y+(pt.y<100?-34:50));t.setAttribute('text-anchor',i==0?'start':i==n-1?'end':'middle');}else{t.setAttribute('x',pt.x+(pt.x>200?-18:18));t.setAttribute('y',pt.y+4);t.setAttribute('text-anchor',pt.x>200?'end':'start');}t.setAttribute('class','m-lab');t.textContent=STAGES[i][2];
       g.append(c,t);return c;});
     if(reduce){steps.forEach((s,i)=>{if(i)s.style.display='none';});return;}
-    gsap.set(steps.slice(1),{autoAlpha:0,y:50});gsap.set(draw,{strokeDasharray:len,strokeDashoffset:len});gsap.set(nodes[0],{fill:'#e93b6e',attr:{r:12}});
+    gsap.set(steps.slice(1),{autoAlpha:0,y:50});gsap.set(draw,{strokeDasharray:len,strokeDashoffset:len});gsap.set(nodes[0],{fill:'#e93b6e',attr:{r:mob?20:12}});
     const tl=gsap.timeline({scrollTrigger:{trigger:methodEl,start:'top top',end:()=>'+='+Math.round(innerHeight*(n-1)*.7),pin:'.m-pin',scrub:.6,anticipatePin:1,invalidateOnRefresh:true}});
     for(let i=1;i<n;i++){
       tl.to(draw,{strokeDashoffset:len*(1-i/(n-1)),duration:1,ease:'none'},i-1)
         .to(steps[i-1],{autoAlpha:0,y:-50,duration:.35,ease:'power2.in'},i-1+.55)
         .to(steps[i],{autoAlpha:1,y:0,duration:.45,ease:'power2.out'},i-1+.7)
-        .to(nodes[i],{fill:'#e93b6e',attr:{r:12},duration:.2},i-1+.95);}
+        .to(nodes[i],{fill:'#e93b6e',attr:{r:mob?20:12},duration:.2},i-1+.95);}
   })();
   initScroll(true);
 
