@@ -6,6 +6,7 @@
 <title>Systematic IT Solutions — Local SEO, websites &amp; AI that get the phone ringing</title>
 <meta name="description" content="Local SEO, Google Business Profile, websites, ads and AI automation for service businesses. Anaheim, California, since 2012.">
 <link rel="icon" href="assets/brand/favicon.png">
+<script>try{var t=localStorage.getItem('sis-theme');if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300..800&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -1096,6 +1097,36 @@ footer .ft-big,footer .ft-big:hover{font-size:clamp(2rem,10vw,12.4rem);font-weig
 .ag-sugg button:hover{background:#fff;color:#111013}
 footer .ft-big,footer .ft-big:hover{font-size:8.4vw;font-weight:600;white-space:nowrap}
 @media(max-width:760px){footer .ft-big,footer .ft-big:hover{font-size:11vw;white-space:normal}}
+/* ================= dark theme ================= */
+.theme-btn{flex:none;width:42px;height:42px;border-radius:50%;border:0;background:rgba(17,16,19,.06);color:var(--ink);display:grid;place-items:center;cursor:pointer;margin-right:10px;position:relative;overflow:hidden;transition:background .3s,transform .4s cubic-bezier(.2,.8,.2,1)}
+.theme-btn:hover{transform:rotate(18deg);background:rgba(17,16,19,.12)}
+.theme-btn svg{position:absolute;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.theme-btn .i-moon{transform:translateY(120%) rotate(40deg);opacity:0}
+html[data-theme=dark] .theme-btn .i-sun{transform:translateY(-120%) rotate(-40deg);opacity:0}
+html[data-theme=dark] .theme-btn .i-moon{transform:none;opacity:1}
+html.theme-fade *,html.theme-fade *::before,html.theme-fade *::after{transition:background-color .5s,color .5s,border-color .5s,box-shadow .5s!important}
+html[data-theme=dark] body{background:#100d14}
+html[data-theme=dark] :is(.hero,.plat,.method,.manifesto,.stats,.proof,.band,.reviews,.glive,.contact,.nav){--paper:#15111b;--blush:#1b1622;--ink:#f6f2f8;--ink2:#e9e4ee;--mute:#a8a2b3;--line:rgba(255,255,255,.14);color:#f6f2f8}
+html[data-theme=dark] .theme-btn{background:rgba(255,255,255,.1)}
+html[data-theme=dark] .theme-btn:hover{background:rgba(255,255,255,.2)}
+
+/* dark: surfaces and text that were hard-coded for the light theme */
+html[data-theme=dark]{--dk:#1d1825;--dk2:#241e2d}
+html[data-theme=dark] :is(.audit-row,.plat-pill,.plat-pill .ic,.mq2-chip,.pf-panel,.rv-card,.gl-frame,.ct-form,.gl-chips .pill,.band .shape,.bt-now,.float,.pf-shot,button.shot){background:var(--dk)!important;color:#f6f2f8}
+html[data-theme=dark] :is(.gl-bar,.gl-url,.fld,.chk .box,.chk,.rv-bar,.av){background:var(--dk2)!important;color:#e9e4ee}
+html[data-theme=dark] .stat{background:var(--dk)!important;color:#fff}
+html[data-theme=dark] :is(.h-sub,.chk,.pf-blurb,.pf-m span,.pf-top .mono,.plat-eyebrow,.label,.gl-sub,.gl-chips .mono,.pf-head p,.ct-note,.fld span){color:#c9c3d3}
+html[data-theme=dark] .label{color:var(--teal-lt)}
+html[data-theme=dark] .btn:not(.grad):not(.light){background:#f6f2f8;color:#111013}
+html[data-theme=dark] .btn.light{background:#2a2333;color:#fff}
+html[data-theme=dark] .pf-tab:hover{background:rgba(255,255,255,.08)}
+html[data-theme=dark] .pf-tab small{color:#a8a2b3}
+html[data-theme=dark] .pf-panel{box-shadow:0 40px 80px -40px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.08)}
+html[data-theme=dark] .gl-frame{box-shadow:0 70px 110px -60px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.12)}
+html[data-theme=dark] .gl-bar{border-color:rgba(255,255,255,.1)}
+html[data-theme=dark] :is(.fld input,.fld textarea,.fld select){color:#fff;background:transparent}
+html[data-theme=dark] .nav.glass,html[data-theme=dark] header.nav{background:rgba(21,17,27,.66)}
+html[data-theme=dark] .logo img{filter:none}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -1127,6 +1158,7 @@ footer .ft-big,footer .ft-big:hover{font-size:8.4vw;font-weight:600;white-space:
     <li><a href="#proof" data-label="Proof" data-scramble-hover>Proof</a></li>
     <li><a href="#pricing" data-label="Pricing" data-scramble-hover>Pricing</a></li>
   </ul></nav>
+  <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch to dark theme" aria-pressed="false"><svg class="i-sun" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
   <a class="btn grad sm magnetic" href="#contact" data-label="Talk to us">Let's talk <span class="arr">→</span></a>
 </header>
 
@@ -2553,6 +2585,13 @@ footer .ft-big,footer .ft-big:hover{font-size:8.4vw;font-weight:600;white-space:
   /* ===== footer wordmark: always fit the width ===== */
   (function(){const b=$('.ft-big');if(!b)return;const fit=()=>{if(innerWidth<=760){b.style.fontSize='';return;}b.style.fontSize='100px';const w=b.scrollWidth,t=b.clientWidth;if(w>0)b.style.fontSize=Math.floor(100*t/w*.97)+'px';};
     fit();addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('load',fit);setTimeout(fit,1500);})();
+
+  /* ===== theme toggle (light / dark) ===== */
+  (function(){const b=$('#themeBtn');if(!b)return;const root=document.documentElement,logo=$('.logo img');
+    const apply=d=>{root.toggleAttribute('data-theme',false);if(d)root.setAttribute('data-theme','dark');b.setAttribute('aria-pressed',d);b.setAttribute('aria-label',d?'Switch to light theme':'Switch to dark theme');if(logo)logo.src=d?'assets/brand/logo-white.png':'assets/brand/logo-dark.webp';};
+    apply(root.getAttribute('data-theme')==='dark');
+    b.addEventListener('click',()=>{const d=root.getAttribute('data-theme')!=='dark';root.classList.add('theme-fade');apply(d);try{localStorage.setItem('sis-theme',d?'dark':'light');}catch(e){}setTimeout(()=>root.classList.remove('theme-fade'),600);});
+  })();
 
   /* ===== loader + intro ===== */
   const lc=$('.ld-count'),lb2=$('.ld-bar i'),st={n:0};
