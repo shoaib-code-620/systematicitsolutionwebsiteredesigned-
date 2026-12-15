@@ -2449,13 +2449,13 @@ footer .ft-big,footer .ft-big:hover{font-size:clamp(2rem,10vw,12.4rem);font-weig
     const mm=gsap.matchMedia();
     mm.add('(min-width:1001px)',()=>{
       const bs=$$('.pf-tab',tabs),n=bs.length;if(!n)return;let last=0,auto=false;
-      grid.classList.add('pf-pinned');
-      const st=ScrollTrigger.create({trigger:grid,start:'top 84px',end:'+='+(n*62)+'%',pin:true,pinSpacing:true,refreshPriority:-1,anticipatePin:1,
+      grid.classList.add('pf-pinned');const sec=$('#proof'),setPad=()=>{sec.style.paddingBottom='calc(clamp(110px,15vw,210px) + '+Math.round(n*.62*innerHeight)+'px)';};setPad();ScrollTrigger.addEventListener('refreshInit',setPad);
+      const st=ScrollTrigger.create({trigger:grid,start:'top 84px',end:()=>'+='+Math.round(n*.62*innerHeight),pin:true,pinSpacing:false,refreshPriority:-1,anticipatePin:1,invalidateOnRefresh:true,
         onUpdate:self=>{const i=Math.min(n-1,Math.floor(self.progress*n*.999));grid.style.setProperty('--pp',(self.progress*n-i).toFixed(3));
           if(i!==last){last=i;auto=true;bs[i].click();auto=false;}}});
       const jumpTo=e=>{if(auto)return;const b=e.target.closest('.pf-tab');if(!b)return;const i=+b.dataset.i;last=i;const y=st.start+(i+.5)/n*(st.end-st.start);scrollTo({top:y,behavior:'smooth'});};
       tabs.addEventListener('click',jumpTo);
-      return()=>{tabs.removeEventListener('click',jumpTo);grid.classList.remove('pf-pinned');st.kill();};
+      return()=>{ScrollTrigger.removeEventListener('refreshInit',setPad);sec.style.paddingBottom='';tabs.removeEventListener('click',jumpTo);grid.classList.remove('pf-pinned');st.kill();};
     });
   })();
 
