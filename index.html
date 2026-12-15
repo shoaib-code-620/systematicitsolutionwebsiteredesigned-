@@ -1132,7 +1132,6 @@ html[data-theme=dark] .logo img{filter:none}
 .wk-more{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:clamp(40px,6vw,70px)}.wk-more .mono{color:#a8a2b3}
 /* ================= unified scroll feel + particles ================= */
 #bgfx{position:absolute;left:0;top:0;width:100%;min-height:100%;z-index:-2;pointer-events:none;background:var(--paper)}
-#fxp{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 html.unified main section,html.unified footer{background-color:transparent!important}
 html.unified .globe{background-color:transparent!important}
 .nav-burger{display:none;flex:none;width:42px;height:42px;border-radius:50%;border:0;background:rgba(17,16,19,.06);position:relative;cursor:pointer;margin-right:8px}
@@ -1183,6 +1182,12 @@ main section.off *,main section.off *::before,main section.off *::after,footer.o
 @media(prefers-reduced-motion:reduce){.grain{display:none}}
 html.unified main section.marquee{background-color:#111013!important}
 @media(max-width:760px){.g-lab,.g-lab.hq{font-size:11px!important;padding:5px 10px!important}.globe-host{height:min(70vh,560px);min-height:420px}}
+/* number cards + footer spacing */
+@media(max-width:900px){.stat,.stat:not(:first-child){padding:28px 26px 30px!important;min-height:0;border-bottom:0!important}.stat-grid{gap:14px}.stat b{margin-top:22px}.stat .st-d{padding-right:4px}}
+@media(max-width:560px){.stat-grid{grid-template-columns:1fr}.stat,.stat:not(:first-child){padding:26px 24px 28px!important}}
+footer .ft-big,footer .ft-big:hover{margin-bottom:clamp(40px,6vw,84px)!important}
+footer .ft-big{padding-bottom:.12em}
+@media(max-width:760px){footer .ft-big,footer .ft-big:hover{margin-bottom:46px!important}footer{padding-bottom:84px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -2672,42 +2677,6 @@ html.unified main section.marquee{background-color:#111013!important}
     addEventListener('keydown',e=>{if(e.key==='Escape')set(false);});
     m.addEventListener('click',e=>{const a=e.target.closest('a[data-m]');if(!a)return;e.preventDefault();set(false);const h=a.dataset.m,t=$(h);setTimeout(()=>{try{lenis?lenis.scrollTo(t,{offset:-10,duration:1.4}):t.scrollIntoView({behavior:'smooth'});}catch(x){t.scrollIntoView({behavior:'smooth'});}},350);});
   })();
-  /* ===== one continuous background (no hard section cuts) + particle field ===== */
-  (function(){
-    const root=document.documentElement,fx=document.createElement('div');fx.id='bgfx';fx.setAttribute('aria-hidden','true');document.body.prepend(fx);
-    const secsOf=()=>[...$$('main section')].filter(x=>!x.parentElement.closest('section')&&x.offsetHeight>40).concat($$('footer'));
-    const colOf=sec=>{const cs=getComputedStyle(sec),bg=cs.backgroundColor;if(!bg||bg==='transparent'||/,\s*0\)$/.test(bg))return (cs.getPropertyValue('--paper').trim()||getComputedStyle(document.body).backgroundColor);return bg;};
-    const yOf=sec=>{const el=sec.parentElement&&sec.parentElement.classList.contains('pin-spacer')?sec.parentElement:sec;return el.getBoundingClientRect().top+scrollY;};
-    let lastSig='';
-    function build(force){const was=root.classList.contains('unified');root.classList.remove('unified');
-      const secs=secsOf(),cols=secs.map(colOf),ys=secs.map(yOf),H=Math.max(document.documentElement.scrollHeight,document.body.scrollHeight),F=Math.min(300,innerHeight*.34);
-      let cur=cols[0];const st=[cur+' 0px'];
-      for(let i=1;i<secs.length;i++){if(cols[i]===cur)continue;const sm=secs[i].classList.contains('marquee')||secs[i-1].classList.contains('marquee'),f=sm?0:Math.min(F,.45*Math.min(secs[i].offsetHeight,secs[i-1].offsetHeight));st.push(cur+' '+Math.round(ys[i]-f/2)+'px',cols[i]+' '+Math.round(ys[i]+f/2)+'px');cur=cols[i];}
-      st.push(cur+' '+H+'px');const g='linear-gradient(to bottom,'+st.join(',')+')',sig=g+H;
-      fx.style.height=H+'px';if(sig!==lastSig||force){fx.style.background=g;lastSig=sig;}
-      root.classList.add('unified');}
-    window.__bgBuild=()=>{};fx.remove();
-    let bt;const later=()=>{clearTimeout(bt);bt=setTimeout(build,200);};
-    
-    /* particle field */
-    if(reduce)return;
-    const cv=document.createElement('canvas');cv.id='fxp';cv.setAttribute('aria-hidden','true');document.body.prepend(cv);
-    const ctx=cv.getContext('2d'),dpr=Math.min(devicePixelRatio||1,1.5),small=innerWidth<760,N=small?34:70,COL=['249,157,78','238,122,95','233,59,110','25,169,176'];
-    let W=0,H=0,mx=-999,my=-999,lastY=scrollY,run=!document.hidden;const ps=[];
-    const size=()=>{W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);};size();addEventListener('resize',size);
-    for(let i=0;i<N;i++)ps.push({x:Math.random()*W,y:Math.random()*H,z:.3+Math.random()*.9,r:1+Math.random()*2.1,vx:(Math.random()-.5)*.14,vy:-.04-Math.random()*.16,c:COL[i%4],a:.28+Math.random()*.4,ph:Math.random()*6.28});
-    document.addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;},{passive:true});
-    document.addEventListener('visibilitychange',()=>run=!document.hidden);
-    function tick(t){requestAnimationFrame(tick);if(!run)return;const sy=scrollY,d=Math.max(-60,Math.min(60,sy-lastY));lastY=sy;ctx.clearRect(0,0,W,H);
-      for(const p of ps){p.x+=p.vx+Math.sin(t*.0004+p.ph)*.1;p.y+=p.vy-d*p.z*.5;
-        if(p.y<-12)p.y=H+12;else if(p.y>H+12)p.y=-12;if(p.x<-12)p.x=W+12;else if(p.x>W+12)p.x=-12;
-        const dx=p.x-mx,dy=p.y-my,dd=dx*dx+dy*dy;if(dd<19600){const f=(1-Math.sqrt(dd)/140);p.x+=dx*.02*f;p.y+=dy*.02*f;
-          ctx.strokeStyle='rgba('+p.c+','+(f*.45)+')';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(mx,my);ctx.stroke();}
-        ctx.fillStyle='rgba('+p.c+','+p.a+')';ctx.beginPath();ctx.arc(p.x,p.y,p.r*(.8+p.z*.4),0,6.2832);ctx.fill();}
-    }
-    requestAnimationFrame(tick);
-  })();
-
   /* ===== speed: pause what is off screen, decode images off the main thread ===== */
   (function(){$$('img').forEach(i=>{i.decoding='async';});
     if(!('IntersectionObserver' in window))return;
