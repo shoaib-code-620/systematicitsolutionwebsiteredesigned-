@@ -1250,7 +1250,7 @@ html{scroll-behavior:auto}
 .pp-seo{background:var(--ink);color:#fff}
 .pp-seo .label{color:var(--teal-lt)}.pp-seo .pp-head p{color:#b8b2c2}
 .pp-stack{position:relative}
-.pp-slot{position:sticky;margin-bottom:34px}
+.pp-slot{position:relative;margin-bottom:clamp(28px,4vw,56px)}.pp-slot:last-child{margin-bottom:0}
 .pp-s{position:relative;display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(24px,3.4vw,54px);padding:clamp(26px,3.2vw,48px);border-radius:36px;background:#1b1622;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 -30px 60px -30px rgba(0,0,0,.6);transform-origin:50% 0;will-change:transform}
 .pp-s .no{position:absolute;right:34px;top:26px;font:500 12px var(--mono);letter-spacing:.14em;color:#7d7788}
 .pp-s h3{font:600 clamp(2rem,3.6vw,3.4rem)/1 var(--serif);letter-spacing:-.04em}
@@ -1441,7 +1441,7 @@ tabs.addEventListener('click',e=>{const b=e.target.closest('.pp-tab');if(!b)retu
 /* ---- SEO stack ---- */
 $('#ppCases').dataset.n=PROOF.length;
 const stack=$('#ppStack');
-stack.innerHTML=PROOF.map((p,i)=>`<div class="pp-slot" style="top:${96+i*16}px"><article class="pp-s"><span class="no">/${String(i+1).padStart(2,'0')}</span>
+stack.innerHTML=PROOF.map((p,i)=>`<div class="pp-slot"><article class="pp-s"><span class="no">/${String(i+1).padStart(2,'0')}</span>
   <div><h3>${esc(p.name)}</h3><span class="loc"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>${esc(p.city)}</span>
   <p class="lead2">${esc(p.lead)}</p><p class="bl">${esc(p.blurb)}</p>
   <div class="mt">${p.m.map(m=>`<div><b>${esc(m[0])}</b><span>${esc(m[1])}</span>${m[2]?`<em>${esc(m[2])}</em>`:''}</div>`).join('')}</div></div>
@@ -1472,14 +1472,8 @@ if(window.gsap&&window.ScrollTrigger){gsap.registerPlugin(ScrollTrigger);
     $$('.pp-stackvis figure').forEach((f,i)=>{gsap.from(f,{y:120,opacity:0,duration:1.3,delay:.3+i*.15,ease:'expo.out'});gsap.to(f,{y:(i%2?-1:1)*40,ease:'none',scrollTrigger:{trigger:'.pp-hero',start:'top top',end:'bottom top',scrub:true}});});
     $$('.pp-head').forEach(h=>gsap.fromTo(h.children,{y:40,opacity:0},{y:0,opacity:1,duration:1,stagger:.1,ease:'expo.out',scrollTrigger:{trigger:h,start:'top 88%',once:true}}));
     ScrollTrigger.batch('.pp-card',{start:'top 92%',once:true,onEnter:b=>gsap.fromTo(b,{y:60,opacity:0},{y:0,opacity:1,duration:.9,stagger:.08,ease:'expo.out',clearProps:'transform,opacity'})});
-    /* one card on screen; the next slides up over it */
-    ScrollTrigger.matchMedia?0:0;
-    const mm=gsap.matchMedia();mm.add('(min-width:1001px)',()=>{
-      const slots=$$('.pp-slot');
-      slots.forEach((s,i)=>{const card=$('.pp-s',s),next=slots[i+1];if(!next)return;
-        gsap.to(card,{scale:.93,filter:'brightness(.55)',ease:'none',scrollTrigger:{trigger:next,start:'top 88%',end:'top '+(96+(i+1)*16+30)+'px',scrub:true}});});
-      slots.forEach(s=>{const card=$('.pp-s',s);gsap.from(card,{y:90,opacity:0,duration:1,ease:'expo.out',scrollTrigger:{trigger:s,start:'top 92%',once:true}});});
-    });
+    /* cards scroll up and away one after another */
+    $$('.pp-slot').forEach(sl=>{const card=$('.pp-s',sl);gsap.from(card,{y:70,opacity:0,duration:1,ease:'expo.out',clearProps:'transform,opacity',scrollTrigger:{trigger:sl,start:'top 90%',once:true}});});
   }
 }
 })();
