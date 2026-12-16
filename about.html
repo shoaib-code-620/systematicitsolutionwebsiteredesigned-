@@ -1786,6 +1786,20 @@ html[data-theme=dark] .ab-art .ac::before{background-color:#2a2233}
 .sv-item::before{content:'';position:absolute;left:0;top:0;height:3px;width:calc(var(--pr,0)*100%);background:var(--grad);z-index:3}
 .sv-item::after{content:'';position:absolute;inset:0;background:var(--paper);opacity:var(--dim,0);pointer-events:none;z-index:4;border-radius:inherit}
 .sv-item.stk{position:sticky;top:calc(104px + var(--si,0)*16px);transform-origin:50% 0}
+
+.ab-art{aspect-ratio:1}
+.ab-art .gr{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);background:var(--paper);color:var(--ink);border-radius:28px;padding:clamp(18px,2vw,28px);box-shadow:0 40px 70px -40px rgba(17,16,19,.5),inset 0 0 0 1px var(--line)}
+.gr-top{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin-bottom:6px}
+.gr-top small{display:block;font:500 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
+.gr-top b{display:block;font:600 clamp(2.6rem,4.4vw,4rem)/.9 var(--serif);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.gr-r{text-align:right}
+.gr-r b{font-size:clamp(1.8rem,3vw,2.7rem);color:var(--orange-d)}
+.ab-art svg.gr-chart{width:100%;height:auto;display:block;overflow:visible}
+.gr-ms{fill:var(--paper);stroke:currentColor;stroke-opacity:.3;stroke-width:2;transition:fill .4s,stroke .4s}
+.gr-ms.lit{fill:#ee7a5f;stroke:#ee7a5f;stroke-opacity:1}
+.gr-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.gr-t{font:500 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:7px 12px;border-radius:99px;box-shadow:inset 0 0 0 1px var(--line);color:var(--mute);transition:background .45s,color .45s,box-shadow .45s}
+.gr-t.lit{background:var(--ink);color:var(--paper);box-shadow:none}
 </style>
 </head>
 <body>
@@ -1820,14 +1834,7 @@ html[data-theme=dark] .ab-art .ac::before{background-color:#2a2233}
 <main>
 
 <section class="pg-hero" id="top">
-  <div class="pg-bg-grid"></div><div class="pg-art ab-art" data-art="collage">
-    <div class="ac ac1"><img src="assets/proof/amar/map-01.webp" alt=""></div>
-    <div class="ac ac2"><img src="assets/sites/ecoclean-mke.webp" alt=""></div>
-    <div class="ac ac3"><img src="assets/sites/3d-2u-com.webp" alt=""></div>
-    <div class="ac-chip c1"><small>Map Pack</small><b>#1</b></div>
-    <div class="ac-chip c2"><small>Profile interactions</small><b>+125.4%</b><svg viewBox="0 0 120 30" fill="none"><path class="ac-spark" d="M2 26C16 24 22 18 34 19S52 8 66 12 86 6 118 3" stroke="#ee7a5f" stroke-width="2.4" stroke-linecap="round"/></svg></div>
-    <svg class="ac-badge" viewBox="0 0 200 200" fill="none"><defs><path id="abp" d="M100 100m-78 0a78 78 0 1 1 156 0a78 78 0 1 1-156 0"/><linearGradient id="ag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f99d4e"/><stop offset="1" stop-color="#e93b6e"/></linearGradient></defs><circle cx="100" cy="100" r="98" fill="var(--paper)"/><g class="ab-spin"><text font-family="Geist Mono,monospace" font-size="11.5" fill="currentColor"><textPath href="#abp" textLength="480" lengthAdjust="spacing">SYSTEMATIC IT SOLUTIONS · ANAHEIM · SINCE 2012 ·</textPath></text></g><circle cx="100" cy="100" r="44" fill="url(#ag)"/><path d="M100 80C102 94 106 98 120 100C106 102 102 106 100 120C98 106 94 102 80 100C94 98 98 94 100 80Z" fill="#fff"/></svg>
-  </div>
+  <div class="pg-bg-grid"></div><div class="pg-art ab-art" data-art="growth"><div class="gr"><div class="gr-top"><div><small>Our journey</small><b class="gr-yr">2012</b></div><div class="gr-r"><small>Projects delivered</small><b><span class="gr-pr">0</span>+</b></div></div><svg class="gr-chart" viewBox="0 0 300 150" fill="none"><path d="M8 146H292" stroke="currentColor" stroke-opacity=".18"/><path d="M8 100H292M8 54H292" stroke="currentColor" stroke-opacity=".07"/><path class="gr-area" d="M8 138C40 136 60 130 90 120S140 96 170 80S230 40 292 12L292 146L8 146Z" fill="#f99d4e" fill-opacity=".14"/><path class="gr-line" d="M8 138C40 136 60 130 90 120S140 96 170 80S230 40 292 12" stroke="#ee7a5f" stroke-width="3.2" stroke-linecap="round"/><line class="gr-guide" x1="0" y1="0" x2="0" y2="146" stroke="currentColor" stroke-opacity=".3" stroke-dasharray="3 4"/><circle class="gr-ms" r="4.5" cx="0" cy="0" data-at=".25"/><circle class="gr-ms" r="4.5" cx="0" cy="0" data-at=".5"/><circle class="gr-ms" r="4.5" cx="0" cy="0" data-at=".75"/><circle class="gr-ms" r="4.5" cx="0" cy="0" data-at="1"/><circle class="gr-dot" r="6" fill="#ee7a5f" stroke="var(--paper)" stroke-width="2.5"/></svg><div class="gr-tags"><span class="gr-t">Websites</span><span class="gr-t">Local SEO</span><span class="gr-t">AI automation</span></div></div></div>
   <div class="wrap">
     <p class="label">Vision &amp; craft</p>
     <h1><span class="ln"><span>We build meaningful</span></span><span class="ln"><span><em>digital futures.</em></span></span></h1>
@@ -2301,11 +2308,15 @@ if(HAS){gsap.registerPlugin(ScrollTrigger);
           c.style.left=(x/5)+'%';c.style.top=(y/5)+'%';c.style.transform='translate(-50%,-50%) rotate('+(Math.sin(T()*.8+i*1.7)*3.5).toFixed(2)+'deg)';
           ls[i].setAttribute('x2',x.toFixed(1));ls[i].setAttribute('y2',y.toFixed(1));
           const k=(T()*.3+i*.2)%1;ps[i].setAttribute('cx',(250+(x-250)*k).toFixed(1));ps[i].setAttribute('cy',(250+(y-250)*k).toFixed(1));ps[i].setAttribute('opacity',Math.sin(k*Math.PI).toFixed(2));});});}
-      if(kind==='collage'&&!reduce){
-        $$('.ac,.ac-chip',art).forEach((el,k)=>tw.push(gsap.to(el,{y:(k%2?-1:1)*(10+k*3),rotation:'+='+((k%2?1:-1)*1.6),duration:3.2+k*.5,repeat:-1,yoyo:true,ease:'sine.inOut'})));
-        tw.push(gsap.to('.ab-spin',{rotation:360,svgOrigin:'100 100',duration:30,repeat:-1,ease:'none'}));
-        tw.push(gsap.fromTo('.ac-spark',{strokeDasharray:140,strokeDashoffset:140},{strokeDashoffset:0,duration:1.8,delay:(window.__fxHold||0)+1.2,repeat:-1,repeatDelay:2.4,ease:'power2.inOut'}));
-        gsap.from('.ac,.ac-chip,.ac-badge',{y:60,opacity:0,stagger:.12,duration:1.2,delay:(window.__fxHold||0)+.7,ease:'power3.out'});}
+      if(kind==='growth'){const line=$('.gr-line',art),area=$('.gr-area',art),dot=$('.gr-dot',art),guide=$('.gr-guide',art),yr=$('.gr-yr',art),pr=$('.gr-pr',art),ms=$$('.gr-ms',art),tg=$$('.gr-t',art),L=line.getTotalLength(),Y=new Date().getFullYear(),o={p:0};
+        ms.forEach(m=>{const pt=line.getPointAtLength(L*(+m.dataset.at));m.setAttribute('cx',pt.x);m.setAttribute('cy',pt.y);});
+        const upd=()=>{const d=o.p*L,pt=line.getPointAtLength(d);dot.setAttribute('cx',pt.x);dot.setAttribute('cy',pt.y);guide.setAttribute('x1',pt.x);guide.setAttribute('x2',pt.x);guide.setAttribute('y1',pt.y);
+          line.style.strokeDasharray=L;line.style.strokeDashoffset=L-d;area.style.clipPath='inset(0 '+((1-pt.x/300)*100).toFixed(2)+'% 0 0)';
+          yr.textContent=Math.round(2012+o.p*(Y-2012));pr.textContent=Math.round(o.p*260);
+          ms.forEach(m=>m.classList.toggle('lit',o.p>=+m.dataset.at-.001));tg.forEach((t,k)=>t.classList.toggle('lit',o.p>=.3+k*.3));};
+        if(reduce){o.p=1;upd();}
+        else{upd();const tl=gsap.timeline({repeat:-1,repeatDelay:.2});tw.push(tl);
+          tl.set(o,{p:0}).call(upd).to(o,{p:1,duration:5,ease:'power2.inOut',onUpdate:upd},.8).to({},{duration:2.6});}}
       if(kind==='chat'){const path=$('#pl-path'),trail=$('#pl-trail'),plane=$('#pl-plane'),L=path.getTotalLength(),pr={p:0};
         const upd=()=>{const d=pr.p*L,a=path.getPointAtLength(d),b=path.getPointAtLength(Math.min(L,d+2)),ang=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI;
           plane.setAttribute('transform','translate('+a.x.toFixed(1)+' '+a.y.toFixed(1)+') rotate('+ang.toFixed(1)+')');const st=Math.max(0,d-150);trail.style.strokeDasharray='0 '+st+' '+(d-st)+' '+L;};
