@@ -1556,7 +1556,7 @@ html[data-theme=dark] .pp-cta .btn:not(.grad){background:#f6f2f8;color:#111013}
     <div class="ft2-top">
       <div class="ft2-brand"><h3>Helping<br>start-ups<br>scale<br>&amp; grow.</h3><div class="ft-soc"><a href="https://www.facebook.com/profile.php?id=61588198123014" target="_blank" rel="noopener" aria-label="Facebook">f</a><a href="https://www.instagram.com/systematicitsolution/" target="_blank" rel="noopener" aria-label="Instagram">ig</a><a href="https://www.threads.com/@systematicitsolution" target="_blank" rel="noopener" aria-label="Threads">@</a><a href="https://www.linkedin.com/company/systematic-it-solutions/" target="_blank" rel="noopener" aria-label="LinkedIn">in</a><a href="https://www.pinterest.com/systematicitsolutions/" target="_blank" rel="noopener" aria-label="Pinterest">p</a><a href="https://www.trustpilot.com/review/systematicitsolutions.com" target="_blank" rel="noopener" aria-label="Trustpilot">&#9733;</a></div></div>
       <div class="ft2-col"><h4><i style="background:#ee3b3b"></i>Quick links</h4><ul><li><a href="about.html" data-label="About">About Us</a></li><li><a href="portfolio.html" data-label="Portfolio">Our Projects</a></li><li><a href="contact.html" data-label="Contact">Contact Us</a></li></ul></div>
-      <div class="ft2-col"><h4><i style="background:#3b82ee"></i>Services</h4><ul><li><a href="services.html#s1" data-label="Services">Digital Marketing</a></li><li><a href="services.html#s2" data-label="Services">Web Design &amp; Development</a></li><li><a href="services.html#s3" data-label="Services">AI Automation and Machine Learning</a></li><li><a href="services.html#s4" data-label="Services">Enterprise Solutions</a></li><li><a href="services.html#s5" data-label="Services">Mobile &amp; UI/UX</a></li></ul></div>
+      <div class="ft2-col"><h4><i style="background:#3b82ee"></i>Services</h4><ul><li><a href="services.html#s1" data-label="Services">Digital Marketing</a></li><li><a href="services.html#s2" data-label="Services">Web Design &amp; Development</a></li><li><a href="services.html#s3" data-label="Services">AI Automation &amp; ML</a></li><li><a href="services.html#s4" data-label="Services">Enterprise Solutions</a></li><li><a href="services.html#s5" data-label="Services">Mobile &amp; UI/UX</a></li></ul></div>
       <div class="ft2-col"><h4><i style="background:#f99d4e"></i>Contact</h4><ul><li><a href="mailto:info@systematicitsolutions.com">info@systematicitsolutions.com</a></li><li><a href="tel:+16262170045">(626) 217-0045</a></li><li>2040 W Sierra Pl, Anaheim, CA 92801, USA</li></ul></div>
     </div>
     <div class="ft2-word" aria-hidden="true">Systematic IT Solutions</div>
@@ -1564,6 +1564,37 @@ html[data-theme=dark] .pp-cta .btn:not(.grad){background:#f6f2f8;color:#111013}
     <button class="ft2-up" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
   </div>
 </footer>
+<div class="agent" id="agent">
+  <button class="ag-launch" id="agOpen" type="button" aria-expanded="false" aria-controls="agPanel"><span class="ag-orb"></span><span class="ag-lt"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg> Chat with us</span></button>
+  <section class="ag-panel" id="agPanel" data-lenis-prevent data-lenis-prevent-wheel data-lenis-prevent-touch role="dialog" aria-label="Chat and voice assistant" hidden>
+    <header class="ag-head">
+      <span class="ag-orb sm"></span>
+      <div class="ag-who"><b>Systematic assistant</b><small><i></i>Online · instant answers</small></div>
+      <button class="ag-ic" id="agMute" type="button" aria-label="Voice replies off" aria-pressed="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="on" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a9 9 0 0 1 0 12"/><path class="off" d="m16 9 5 6m0-6-5 6"/></svg></button>
+      <button class="ag-ic" id="agClose" type="button" aria-label="Close assistant"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </header>
+    <div class="ag-tabs" role="tablist"><span class="ag-ind"></span><button type="button" role="tab" class="on" data-t="chat"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg> Chat</button><button type="button" role="tab" data-t="voice"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg> Voice</button></div>
+    <div class="ag-view" data-v="chat">
+      <div class="ag-msgs" id="agMsgs" aria-live="polite"></div>
+      <form class="ag-lead" id="agLead" novalidate>
+        <label>Name <em>*</em><input name="name" autocomplete="name" placeholder="Your name" required></label>
+        <label>Email <em>*</em><input name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+        <div class="ag-two"><label>Phone <em>*</em><input name="phone" type="tel" autocomplete="tel" placeholder="+1 555 123 4567" required></label><label>Company <small>(optional)</small><input name="company" autocomplete="organization" placeholder="Company"></label></div>
+        <p class="ag-err" id="agErr" role="alert"></p>
+        <button class="ag-btn" type="submit"><span>Start chatting</span><i>→</i></button>
+        <p class="ag-fine">We only use this to reply to you. No spam.</p>
+      </form>
+      <form class="ag-send" id="agSend" hidden><input id="agIn" placeholder="Ask about pricing, services, results…" autocomplete="off" aria-label="Your message"><button type="submit" aria-label="Send"><i>↑</i></button></form>
+    </div>
+    <div class="ag-view ag-voice" data-v="voice" hidden>
+      <h3>What can I do<br>for you today?</h3>
+      <button class="ag-bigorb" id="agListen" type="button" aria-label="Tap to speak"><span class="ag-orb xl"></span></button>
+      <p class="ag-status" id="agStatus">Tap the orb and speak</p>
+      <p class="ag-heard" id="agHeard"></p>
+      <div class="ag-sugg"><button type="button" data-say="show me pricing">“Show me pricing”</button><button type="button" data-say="scroll down slowly">“Scroll down slowly”</button><button type="button" data-say="open portfolio">“Open portfolio”</button><button type="button" data-say="take me to contact">“Take me to contact”</button></div>
+    </div>
+  </section>
+</div>
 <div class="pp-lb" id="ppLb" data-lenis-prevent role="dialog" aria-modal="true" aria-label="Screenshot viewer"><button class="x" aria-label="Close">✕</button><button class="pv" aria-label="Previous">←</button><button class="nx" aria-label="Next">→</button><img alt=""></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
@@ -1713,8 +1744,276 @@ addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==
   const apply=d=>{root.removeAttribute('data-theme');if(d)root.setAttribute('data-theme','dark');b.setAttribute('aria-pressed',d);b.setAttribute('aria-label',d?'Switch to light theme':'Switch to dark theme');if(logo)logo.src=d?'assets/brand/logo-white.png':'assets/brand/logo-dark.webp';};
   apply(root.getAttribute('data-theme')==='dark');
   b.addEventListener('click',()=>{const d=root.getAttribute('data-theme')!=='dark';root.classList.add('theme-fade');apply(d);try{localStorage.setItem('sis-theme',d?'dark':'light');}catch(e){}setTimeout(()=>root.classList.remove('theme-fade'),600);});})();
-/* ---- footer wordmark fit ---- */
-(function(){const b=$('.ft-big');if(!b)return;const fit=()=>{if(innerWidth<=760){b.style.fontSize='';return;}b.style.fontSize='100px';const w=b.scrollWidth,t=b.clientWidth;if(w>0)b.style.fontSize=Math.floor(100*t/w*.97)+'px';};fit();addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('load',fit);})();
+/* ---- footer (same as home) ---- */
+  /* ===== footer playground: hover the name, icons drop, push and drag them ===== */
+  (function(){const foot=$('footer'),big=$('.ft2-word')||$('.ft-big');if(!foot||!big||reduce)return;
+    const cv=document.createElement('canvas');cv.className='ft-play';cv.setAttribute('aria-hidden','true');foot.appendChild(cv);
+    const ctx=cv.getContext('2d'),dpr=Math.min(2,devicePixelRatio||1);let W=0,H=0,on=false,raf=0;
+    const size=()=>{const r=foot.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';ctx.setTransform(dpr,0,0,dpr,0,0);};
+    size();addEventListener('resize',size);if(window.ResizeObserver)new ResizeObserver(size).observe(foot);
+    const COL=['#f99d4e','#ee7a5f','#e93b6e','#19a9b0','#ffffff','#3b3544'],TYPES=['f','in','@','P','ig','star','ring','plus','dot','hex','star','f','in'];
+    const items=[],P={x:0,y:0,px:0,py:0,vx:0,vy:0,in:false,grab:null};let lastSpawn=0;
+    const rnd=(a,b)=>a+Math.random()*(b-a);
+    function spawn(x,y){const r=rnd(17,32);if(items.length>=84)items.shift();items.push({x,y,vx:rnd(-1.6,1.6)+P.vx*.15,vy:rnd(0,1.5),r,t:TYPES[Math.floor(Math.random()*TYPES.length)],c:(()=>{const c=COL[Math.floor(Math.random()*COL.length)];return c==='#ffffff'&&document.documentElement.getAttribute('data-theme')!=='dark'?'#111013':c;})(),rot:rnd(0,6.28),vr:rnd(-.05,.05),rest:0});}
+    const rr=(x,y,w,h,r)=>{ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();};
+    function poly(n,r,rot){ctx.beginPath();for(let i=0;i<n;i++){const a=rot+i/n*6.2832;ctx[i?'lineTo':'moveTo'](Math.cos(a)*r,Math.sin(a)*r);}ctx.closePath();}
+    function draw(it){const r=it.r,light=it.c==='#ffffff';ctx.save();ctx.globalAlpha=it.a===undefined?1:Math.max(0,it.a);ctx.translate(it.x,it.y);ctx.rotate(it.rot);ctx.fillStyle=it.c;ctx.strokeStyle=it.c;
+      if(it.t==='ring'){ctx.lineWidth=r*.3;ctx.beginPath();ctx.arc(0,0,r*.8,0,6.2832);ctx.stroke();}
+      else if(it.t==='star'){ctx.beginPath();for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,k=i%2?r*.45:r;ctx[i?'lineTo':'moveTo'](Math.cos(a)*k,Math.sin(a)*k);}ctx.closePath();ctx.fill();}
+      else if(it.t==='plus'){const w=r*.36;ctx.fillRect(-r*.9,-w,r*1.8,w*2);ctx.fillRect(-w,-r*.9,w*2,r*1.8);}
+      else if(it.t==='hex'){poly(6,r,0);ctx.fill();}
+      else{ctx.beginPath();ctx.arc(0,0,r,0,6.2832);ctx.fill();const g=light?'#111013':'#fff';ctx.fillStyle=g;ctx.strokeStyle=g;
+        if(it.t==='ig'){ctx.lineWidth=r*.13;rr(-r*.42,-r*.42,r*.84,r*.84,r*.24);ctx.stroke();ctx.beginPath();ctx.arc(0,0,r*.2,0,6.2832);ctx.stroke();ctx.beginPath();ctx.arc(r*.22,-r*.22,r*.05,0,6.2832);ctx.fill();}
+        else if(it.t!=='dot'){ctx.font='700 '+(it.t==='in'?r*.9:r*1.15)+'px "Outfit",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(it.t,0,r*.06);}}
+      ctx.restore();}
+    function step(){
+      const nb=big.getBoundingClientRect().bottom-foot.getBoundingClientRect().top,now=performance.now();
+      for(let s=0;s<2;s++){
+        for(const it of items){
+          if(it.dy){const k=Math.min(1,(now-it.dy)/450);it.a=1-k;it.y+=2.2*(k>0?1:0);continue;}
+          if(P.grab===it){const dx=P.x-it.x,dy=P.y-it.y;it.vx=dx*.45;it.vy=dy*.45;it.x+=it.vx;it.y+=it.vy;continue;}
+          it.vy+=.34;it.x+=it.vx;it.y+=it.vy;it.vx*=.997;it.rot+=it.vr;it.vr*=.985;
+          if(it.x<it.r){it.x=it.r;it.vx*=-.5;}if(it.x>W-it.r){it.x=W-it.r;it.vx*=-.5;}
+          if(it.y>H-it.r-2){it.y=H-it.r-2;it.vy*=-.32;it.vx*=.93;it.vr+=it.vx*.004;if(Math.abs(it.vy)<.6)it.vy=0;}
+          if(it.y-it.r*.6<nb){if(!it.rest)it.rest=now;else if(now-it.rest>1500)it.dy=now;}else it.rest=0;if(it.y<it.r){it.y=it.r;if(it.vy<0)it.vy=0;}
+          if(P.in&&!P.grab){const dx=it.x-P.x,dy=it.y-P.y,d=Math.hypot(dx,dy)||1,R=it.r+38;if(d<R){const f=(R-d)*.06;it.vx+=dx/d*f+P.vx*.05;it.vy+=dy/d*f+P.vy*.05;it.vr+=P.vx*.002;}}
+        }
+        for(let i=0;i<items.length;i++)for(let j=i+1;j<items.length;j++){const a=items[i],b=items[j];if(a.dy||b.dy)continue;const dx=b.x-a.x,dy=b.y-a.y,m=a.r+b.r,d2=dx*dx+dy*dy;if(d2>=m*m||!d2)continue;
+          const d=Math.sqrt(d2),nx=dx/d,ny=dy/d,o=(m-d)/2;a.x-=nx*o;a.y-=ny*o;b.x+=nx*o;b.y+=ny*o;
+          const rv=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;if(rv<0){const j2=-rv*.62;a.vx-=nx*j2;a.vy-=ny*j2;b.vx+=nx*j2;b.vy+=ny*j2;}}
+      }
+      for(let i=items.length-1;i>=0;i--)if(items[i].dy&&performance.now()-items[i].dy>450)items.splice(i,1);
+      ctx.clearRect(0,0,W,H);items.forEach(draw);P.vx*=.8;P.vy*=.8;
+    }
+    function loop(){if(!on){raf=0;return;}step();raf=requestAnimationFrame(loop);}
+    new IntersectionObserver(es=>{on=es[0].isIntersecting;if(on&&!raf)raf=requestAnimationFrame(loop);},{threshold:0}).observe(foot);
+    const pos=e=>{const r=foot.getBoundingClientRect();P.px=P.x;P.py=P.y;P.x=e.clientX-r.left;P.y=e.clientY-r.top;P.vx=P.x-P.px;P.vy=P.y-P.py;};
+    foot.addEventListener('pointermove',e=>{pos(e);P.in=true;const b=big.getBoundingClientRect();
+      if(!P.grab&&e.clientX>b.left&&e.clientX<b.right&&e.clientY>b.top-30&&e.clientY<b.bottom){const t=performance.now();if(t-lastSpawn>85){lastSpawn=t;spawn(P.x+rnd(-14,14),P.y-10);}}});
+    foot.addEventListener('pointerleave',()=>{P.in=false;P.grab=null;});
+    foot.addEventListener('pointerdown',e=>{pos(e);let best=null,bd=1e9;for(const it of items){const d=Math.hypot(it.x-P.x,it.y-P.y);if(d<it.r+6&&d<bd){bd=d;best=it;}}
+      if(best){P.grab=best;e.preventDefault();}else{const b=big.getBoundingClientRect();if(e.clientY>b.top-30&&e.clientY<b.bottom)for(let k=0;k<6;k++)spawn(P.x+rnd(-40,40),P.y-rnd(0,30));}});
+    addEventListener('pointerup',()=>{if(P.grab){P.grab.vx=Math.max(-26,Math.min(26,P.vx*1.4));P.grab.vy=Math.max(-26,Math.min(26,P.vy*1.4));P.grab=null;}});
+  })();
+
+  /* ===== stats cards: visuals trigger, soft spotlight ===== */
+  $$('.stat').forEach(c=>{
+    ScrollTrigger.create({trigger:c,start:'top 85%',once:true,onEnter:()=>c.classList.add('on')});
+    c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px');});
+  });
+
+  /* ===== numbers: odometer, 3D scroll entrance, tilt, ghost year, skewing marquee ===== */
+  (function(){const grid=$('.stat-grid');if(!grid)return;
+    const cards=$$('.stat',grid);
+    cards.forEach(c=>{const w=document.createElement('div');w.className='st-w';c.parentNode.insertBefore(w,c);w.appendChild(c);});
+    if(!reduce){
+      const odos=$$('.odo',grid);
+      odos.forEach(el=>{const v=el.dataset.odo,suf=el.dataset.suf||'';el.setAttribute('aria-label',v+suf);el.textContent='';
+        const cols=[...v].map(d=>{const c=document.createElement('span');c.className='od-c';const t=document.createElement('span');t.className='od-t';t.innerHTML=[...Array(10).keys()].map(n=>'<i>'+n+'</i>').join('');c.appendChild(t);el.appendChild(c);return{t,d:+d};});
+        const sf=document.createElement('span');sf.className='od-s';sf.textContent=suf;el.appendChild(sf);
+        el._roll=()=>{cols.forEach((c,i)=>gsap.fromTo(c.t,{yPercent:-((c.d+5)%10)*10},{yPercent:-c.d*10,duration:1.5+i*.3,ease:'expo.out',delay:i*.07,overwrite:true}));gsap.fromTo(sf,{opacity:0,scale:.4},{opacity:1,scale:1,duration:.8,ease:'back.out(2)',delay:.5,overwrite:true});};
+        el._roll();
+      });
+      cards.forEach((c,i)=>{const w=c.parentNode,o=c.querySelector('.odo');
+        gsap.fromTo(w,{y:130+i*34,rotationX:30,scale:.9,opacity:.35,transformPerspective:900,transformOrigin:'50% 100%'},{y:0,rotationX:0,scale:1,opacity:1,ease:'none',scrollTrigger:{trigger:grid,start:'top 98%',end:'top 48%',scrub:.8}});
+        gsap.fromTo(c.querySelector('.sv'),{yPercent:10},{yPercent:-10,ease:'none',scrollTrigger:{trigger:grid,start:'top bottom',end:'bottom top',scrub:true}});
+        ScrollTrigger.create({trigger:c,start:'top 82%',once:true,onEnter:()=>{c.classList.add('on');o&&o._roll();}});
+        c.addEventListener('pointerenter',()=>{if(c.classList.contains('on')&&o&&!c._lk){c._lk=1;o._roll();setTimeout(()=>c._lk=0,1400);}});
+        c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.setProperty('--rx',(-y*9).toFixed(2)+'deg');c.style.setProperty('--ry',(x*11).toFixed(2)+'deg');});
+        c.addEventListener('pointerleave',()=>{c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg');});
+      });
+      const gh=$('.st-ghost');if(gh)gsap.fromTo(gh,{xPercent:-16},{xPercent:16,ease:'none',scrollTrigger:{trigger:'.stats',start:'top bottom',end:'bottom top',scrub:true}});
+      const rows=$$('.mq2-row');if(rows.length)ScrollTrigger.create({trigger:'.mq2',start:'top bottom',end:'bottom top',onUpdate:self=>{const v=Math.max(-9,Math.min(9,self.getVelocity()/-260));gsap.to(rows,{skewX:v,duration:.5,ease:'power3.out',overwrite:true});}});
+    }
+  })();
+
+  /* ===== band: ranking curve draws itself, marker travels, milestones pop ===== */
+  (function(){const bt=$('#bt');if(!bt)return;
+    const line=$('.bt-line',bt),base=$('.bt-base',bt),area=$('.bt-area',bt),head=$('.bt-head',bt),now=$('.bt-now',bt),nodes=$$('.bt-n',bt),L=line.getTotalLength(),fr=[.03,.27,.5,.74,.965];
+    const at=f=>line.getPointAtLength(f*L);
+    nodes.forEach((n,i)=>{const p=at(fr[i]);n.style.left=(p.x/10)+'%';n.style.top=(p.y/240*100)+'%';});
+    if(reduce)return;
+    line.style.strokeDasharray=1;line.style.strokeDashoffset=1;gsap.set(nodes,{scale:0,opacity:0});gsap.set(head,{opacity:0});gsap.set(now,{opacity:0});
+    const st={p:0};
+    const tl=gsap.timeline({scrollTrigger:{trigger:bt,start:'top 82%',end:'bottom 52%',scrub:.9}});
+    tl.to(st,{p:1,duration:1,ease:'none',onUpdate:()=>{const pt=at(st.p);head.setAttribute('cx',pt.x);head.setAttribute('cy',pt.y);line.style.strokeDashoffset=1-st.p;area.style.clipPath='inset(0 '+((1-st.p)*100).toFixed(1)+'% 0 0)';
+      now.style.left=(pt.x/10)+'%';now.style.top=(pt.y/240*100)+'%';now.textContent='Month '+(st.p*6).toFixed(1);}},0);
+    tl.to([head,now],{opacity:1,duration:.04},0);
+    fr.forEach((f,i)=>tl.to(nodes[i],{scale:1,opacity:1,duration:.07,ease:'back.out(2.6)'},Math.max(0,f-.025)));
+    tl.to(now,{opacity:0,duration:.05},.97);
+  })();
+
+  /* ===== keep scroll triggers in sync with late layout changes ===== */
+  (function(){if(!window.ResizeObserver)return;let t,h=document.documentElement.scrollHeight;new ResizeObserver(()=>{const nh=document.documentElement.scrollHeight;if(Math.abs(nh-h)<4)return;h=nh;clearTimeout(t);t=setTimeout(()=>ScrollTrigger.refresh(),250);}).observe(document.body);})();
+  /* ===== service tiles: live demos ===== */
+  (function(){
+    $$('.tile').forEach((t,i)=>t.insertAdjacentHTML('beforeend','<span class="t-idx" aria-hidden="true">'+String(i+1).padStart(2,'0')+'</span>'));
+    const mp=$('.mappack');if(mp){let on=false;new IntersectionObserver(es=>on=es[0].isIntersecting).observe(mp);if(!reduce)setInterval(()=>{if(on)mp.classList.toggle('lp');},3800);}
+    const bm=$('.bmock');if(bm)bm.insertAdjacentHTML('beforeend','<div class="lh"><svg viewBox="0 0 36 36"><circle class="a" cx="18" cy="18" r="15" /><circle class="b" cx="18" cy="18" r="15" pathLength="100"/></svg><b>98</b><span>Speed score</span></div>');
+    const br=$('.bars');if(br)br.insertAdjacentHTML('beforeend','<span class="chip-up">+212% calls</span>');
+    const ph=$('.tile .phone');if(ph)ph.insertAdjacentHTML('beforeend','<span class="notif"><i></i>New call · Anaheim</span>');
+  })();
+  /* ===== proof: scroll-driven case studies (pinned; each scroll step opens the next) ===== */
+  (function(){const tabs=$('#pfTabs'),grid=$('.pf-grid');if(!tabs||!grid||reduce)return;
+    const mm=gsap.matchMedia();
+    mm.add('(min-width:1001px)',()=>{
+      const bs=$$('.pf-tab',tabs),n=bs.length;if(!n)return;let last=0,auto=false;
+      grid.classList.add('pf-pinned');const sec=$('#proof'),setPad=()=>{sec.style.paddingBottom='calc(clamp(110px,15vw,210px) + '+Math.round(n*.62*innerHeight)+'px)';};setPad();ScrollTrigger.addEventListener('refreshInit',setPad);
+      const st=ScrollTrigger.create({trigger:grid,start:'top 84px',end:()=>'+='+Math.round(n*.62*innerHeight),pin:true,pinSpacing:false,refreshPriority:-1,anticipatePin:1,invalidateOnRefresh:true,
+        onUpdate:self=>{const i=Math.min(n-1,Math.floor(self.progress*n*.999));grid.style.setProperty('--pp',(self.progress*n-i).toFixed(3));
+          if(i!==last){last=i;auto=true;bs[i].click();auto=false;}}});
+      const jumpTo=e=>{if(auto)return;const b=e.target.closest('.pf-tab');if(!b)return;const i=+b.dataset.i;last=i;const y=st.start+(i+.5)/n*(st.end-st.start);scrollTo({top:y,behavior:'smooth'});};
+      tabs.addEventListener('click',jumpTo);
+      return()=>{ScrollTrigger.removeEventListener('refreshInit',setPad);sec.style.paddingBottom='';tabs.removeEventListener('click',jumpTo);grid.classList.remove('pf-pinned');st.kill();};
+    });
+  })();
+
+  /* ===== live google: lazy-load the real page, tilt the frame in ===== */
+  (function(){const fr=$('#glFrame'),body=$('#glBody'),ifr=$('#glIframe');if(!fr||!ifr)return;
+    let done=false;const load=()=>{if(done)return;done=true;ifr.addEventListener('load',()=>body.classList.add('ready'));ifr.src=ifr.dataset.src;};
+    new IntersectionObserver(es=>{if(es[0].isIntersecting)load();},{rootMargin:'300px'}).observe(fr);
+    if(reduce)return;
+    gsap.fromTo(fr,{rotationX:16,y:70,scale:.93,transformPerspective:1600,transformOrigin:'50% 0%'},{rotationX:0,y:0,scale:1,ease:'none',scrollTrigger:{trigger:'.glive',start:'top 80%',end:'top 20%',scrub:.8}});
+  })();
+
+  /* ===== assistant: chat (rule-based, honest) + voice commands ===== */
+  (function(){
+    const ag=$('#agent');if(!ag)return;
+    const open=$('#agOpen'),panel=$('#agPanel'),close=$('#agClose'),mute=$('#agMute'),msgs=$('#agMsgs'),lead=$('#agLead'),send=$('#agSend'),inp=$('#agIn'),err=$('#agErr'),tabs=$$('.ag-tabs button',panel),views=$$('.ag-view',panel),ind=$('.ag-ind',panel);
+    let muted=true,user=null,tr=[],autoRaf=0,listening=false,rec=null;
+    const MAIL='info@systematicitsolutions.com',PHONE='(626) 217-0045',fmt=n=>'$'+n.toLocaleString('en-US');
+    const GOTO={pricing:'index.html#pricing',work:'portfolio.html',proof:'portfolio.html',services:'services.html',contact:'contact.html',reviews:'index.html#reviews',google:'index.html#live-google',top:'#top',method:'about.html',globe:'contact.html'};
+    function jump(key){const sel=GOTO[key];if(!sel)return false;if(sel==='#top'){scrollTo({top:0,behavior:'smooth'});return true;}const cur=location.pathname.split('/').pop()||'index.html';if(sel===cur){scrollTo({top:0,behavior:'smooth'});return true;}location.href=sel;return true;}
+    /* open / close */
+    function setOpen(v){panel.hidden=!v;open.setAttribute('aria-expanded',v);ag.classList.toggle('open',v);if(v){requestAnimationFrame(()=>panel.classList.add('in'));greet();}else panel.classList.remove('in');}
+    ['wheel','touchmove'].forEach(ev=>panel.addEventListener(ev,e=>e.stopPropagation(),{passive:true}));
+    open.addEventListener('click',()=>setOpen(true));close.addEventListener('click',()=>{setOpen(false);stopAuto();if(rec&&listening)rec.stop();});
+    addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)setOpen(false);});
+    /* tabs */
+    function tab(t){tabs.forEach((b,i)=>{b.classList.toggle('on',b.dataset.t===t);if(b.dataset.t===t)ind.style.transform='translateX('+(i*100)+'%)';});views.forEach(v=>v.hidden=v.dataset.v!==t);}
+    tabs.forEach(b=>b.addEventListener('click',()=>tab(b.dataset.t)));
+    /* voice replies toggle */
+    mute.addEventListener('click',()=>{muted=!muted;mute.setAttribute('aria-pressed',muted);mute.setAttribute('aria-label',muted?'Voice replies off':'Voice replies on');mute.classList.toggle('on',!muted);if(muted&&window.speechSynthesis)speechSynthesis.cancel();});
+    const say=t=>{if(muted||!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/<[^>]+>/g,''));u.rate=1.02;speechSynthesis.speak(u);};
+    /* chat */
+    let greeted=false;
+    function bubble(html,who){const b=document.createElement('div');b.className='ag-m '+who;b.innerHTML=html;msgs.appendChild(b);msgs.scrollTop=msgs.scrollHeight;return b;}
+    function greet(){if(greeted)return;greeted=true;bubble('Hi 👋 I\'m the Systematic assistant. Tell me a little about you and I\'ll take it from there.','bot');}
+    function reply(q){
+      const t=q.toLowerCase();let a='',acts=[];
+      const org=PLANS.organic,paid=PLANS.paid;
+      if(/pric|plan|cost|how much|budget|cheap|afford|quote/.test(t)){a='SEO plans: '+org.map(p=>p.n+' '+fmt(p.m)+'/mo').join(', ')+'. Ads plans start at '+fmt(paid[0].m)+'/mo. Annual billing saves 20%.';acts=[['See pricing','pricing']];}
+      else if(/audit|free|review my|check my|analy/.test(t)){a='Every plan starts with a free audit: speed, SEO and security, back within 2 working days. Use the audit box at the top of the page, or send us your website address.';acts=[['Get my audit','top']];}
+      else if(/service|what do you|offer|seo|website|web design|ads|ppc|ai |automation|app|software|marketing/.test(t)){a='We do local SEO and Google Business Profile, websites and web apps, Google and Meta ads, and AI automation for service businesses.';acts=[['See services','services']];}
+      else if(/result|proof|case|work|portfolio|example|client|rank|map pack/.test(t)){a='We publish real numbers: for example Amar Towing reached #1 in the Map Pack for six towing searches, with 4,581 profile interactions. You can browse the case studies and 30+ live sites.';acts=[['See results','proof'],['See our work','work']];}
+      else if(/how long|when|time|month|fast|quick|speed up/.test(t)){a='Rankings usually build over three to six months. We would rather say that on day one. Fixes like speed, profile and tracking go live in the first couple of weeks.';acts=[['See the timeline','top']];}
+      else if(/contact|call|phone|email|talk|book|meet|human|person|address|where/.test(t)){a='Call '+PHONE+' or email '+MAIL+'. We are in Anaheim, California (2040 W Sierra Pl, 92801).';acts=[['Open contact form','contact']];}
+      else if(/hi\b|hello|hey|thanks|thank/.test(t)){a='Happy to help. Ask about pricing, services, results, timing, or how to book a call.';}
+      else{a='I will pass that to the team so a person can answer properly. You can also call '+PHONE+'.';acts=[['Send to the team','__mail']];}
+      return{a,acts};}
+    function mailto(){const body='Name: '+(user?user.name:'')+'\nEmail: '+(user?user.email:'')+'\nPhone: '+(user?user.phone:'')+'\nCompany: '+(user?user.company:'')+'\n\nChat:\n'+tr.join('\n');return 'mailto:'+MAIL+'?subject='+encodeURIComponent('Website chat enquiry'+(user?' from '+user.name:''))+'&body='+encodeURIComponent(body.slice(0,1800));}
+    function botSay(r){const typ=bubble('<span class="ag-typ"><i></i><i></i><i></i></span>','bot');setTimeout(()=>{typ.innerHTML=r.a+(r.acts.length?'<div class="ag-acts">'+r.acts.map(x=>x[1]==='__mail'?'<a href="'+mailto()+'">'+x[0]+'</a>':'<button type="button" data-go="'+x[1]+'">'+x[0]+'</button>').join('')+'</div>':'');tr.push('Assistant: '+r.a);msgs.scrollTop=msgs.scrollHeight;say(r.a);},650);}
+    msgs.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){const k=b.dataset.go;setOpen(false);jump(k);}});
+    lead.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(lead),n=(f.get('name')||'').trim(),m=(f.get('email')||'').trim(),ph=(f.get('phone')||'').trim(),c=(f.get('company')||'').trim();
+      if(!n||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)||ph.replace(/\D/g,'').length<7){err.textContent='Please add your name, a valid email and your phone number.';return;}
+      err.textContent='';user={name:n,email:m,phone:ph,company:c};lead.hidden=true;send.hidden=false;
+      bubble('Thanks, '+esc(n.split(' ')[0])+'. What would you like to know?<div class="ag-acts"><button type="button" data-q="pricing">Pricing</button><button type="button" data-q="services">Services</button><button type="button" data-q="results">Results</button><button type="button" data-q="how long does seo take">Timing</button></div>','bot');inp.focus();});
+    msgs.addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b)ask(b.dataset.q);});
+    function ask(q){bubble(esc(q),'me');tr.push('Visitor: '+q);botSay(reply(q));}
+    send.addEventListener('submit',e=>{e.preventDefault();const q=inp.value.trim();if(!q)return;inp.value='';ask(q);});
+    /* voice */
+    const status=$('#agStatus'),heard=$('#agHeard'),orb=$('.ag-bigorb',panel),SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+    function stopAuto(){if(autoRaf){cancelAnimationFrame(autoRaf);autoRaf=0;}}
+    function slow(dir){stopAuto();const f=()=>{scrollBy(0,dir*1.15);autoRaf=requestAnimationFrame(f);};autoRaf=requestAnimationFrame(f);['wheel','touchstart','keydown','pointerdown'].forEach(ev=>addEventListener(ev,stopAuto,{once:true,passive:true}));}
+    function run(cmd){const t=cmd.toLowerCase();let msg='';
+      if(/stop|pause|hold/.test(t)){stopAuto();msg='Stopped.';}
+      else if(/scroll.*up/.test(t)){slow(-1);msg='Scrolling up slowly. Move the mouse wheel to stop.';}
+      else if(/scroll|slowly|read/.test(t)){slow(1);msg='Scrolling down slowly. Move the mouse wheel to stop.';}
+      else if(/pric|plan|cost/.test(t)){msg=jump('pricing')?'Opening pricing.':'';}
+      else if(/portfolio|work|website|built/.test(t)){msg=jump('work')?'Opening our work.':'';}
+      else if(/proof|result|case/.test(t)){msg=jump('proof')?'Showing results.':'';}
+      else if(/service/.test(t)){msg=jump('services')?'Opening services.':'';}
+      else if(/review|stor|client/.test(t)){msg=jump('reviews')?'Opening client stories.':'';}
+      else if(/google/.test(t)){msg=jump('google')?'Opening live Google.':'';}
+      else if(/contact|talk|call|email|form/.test(t)){msg=jump('contact')?'Taking you to contact.':'';}
+      else if(/top|home|start/.test(t)){msg=jump('top')?'Back to the top.':'';}
+      else{msg='I can open pricing, work, results, services, contact, or scroll slowly. Try one of those.';}
+      status.textContent=msg||'Done.';say(msg);if(/^(Opening|Showing|Taking|Back)/.test(msg))setTimeout(()=>setOpen(false),700);}
+    $$('.ag-sugg button',panel).forEach(b=>b.addEventListener('click',()=>{heard.textContent='“'+b.dataset.say+'”';run(b.dataset.say);}));
+    function listen(){
+      if(!SR){status.textContent='Voice input needs Chrome or Edge. Tap a suggestion instead.';return;}
+      if(listening&&rec){rec.stop();return;}
+      rec=new SR();rec.lang='en-US';rec.interimResults=true;rec.continuous=false;
+      rec.onstart=()=>{listening=true;orb.classList.add('live');status.textContent='Listening…';heard.textContent='';};
+      rec.onresult=e=>{let t='';for(const r of e.results)t+=r[0].transcript;heard.textContent='“'+t+'”';if(e.results[e.results.length-1].isFinal)run(t);};
+      rec.onerror=e=>{status.textContent=e.error==='not-allowed'||e.error==='service-not-allowed'?'Microphone is blocked. Allow it in the address bar, or tap a suggestion.':'I could not hear that. Tap the orb and try again.';};
+      rec.onend=()=>{listening=false;orb.classList.remove('live');if(status.textContent==='Listening…')status.textContent='Tap the orb and speak';};
+      try{rec.start();}catch(e){}
+    }
+    orb.addEventListener('click',listen);
+  })();
+
+  /* ===== footer: name on one line, back-to-top ===== */
+  (function(){const w=$('.ft2-word'),up=$('.ft2-up');
+    if(w){const fit=()=>{if(innerWidth<=700){w.style.fontSize='';return;}w.style.fontSize='100px';const box=w.parentElement.clientWidth*.96,cur=w.scrollWidth;if(cur>0)w.style.fontSize=Math.min(220,100*box/cur)+'px';};
+      fit();addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('load',fit);setTimeout(fit,1200);}
+    if(up)up.addEventListener('click',()=>{try{lenis?lenis.scrollTo(0,{duration:1.6}):scrollTo({top:0,behavior:'smooth'});}catch(e){scrollTo({top:0,behavior:'smooth'});}});
+  })();
+
+  /* ===== footer wordmark: letters stretch like pulled elastic near the cursor ===== */
+  (function(){
+    const t=$('.ft2-word');if(!t||reduce||!window.requestAnimationFrame)return;
+    const touch=matchMedia('(hover:none),(pointer:coarse)').matches;
+    const RADIUS=230,STRETCH=.95,SQUEEZE=.14,STIFF=.13,DAMP=.74;
+    const text=t.textContent.replace(/\s+/g,' ').trim();if(!text)return;
+    t.setAttribute('aria-label',text);t.textContent='';
+    const L=[];
+    text.split(' ').forEach((word,wi)=>{
+      if(wi)t.appendChild(document.createTextNode(' '));
+      const w=document.createElement('span');w.className='sis-str-w';w.setAttribute('aria-hidden','true');
+      [...word].forEach(ch=>{const e=document.createElement('span');e.className='sis-str-c';e.textContent=ch;w.appendChild(e);L.push({e,cx:0,cy:0,sy:1,vy:0,sx:1,vx:0,ty:1,tx:1});});
+      t.appendChild(w);
+    });
+    const measure=()=>{const b=t.getBoundingClientRect();L.forEach(l=>{const pv=l.e.style.transform;l.e.style.transform='none';const r=l.e.getBoundingClientRect();l.e.style.transform=pv;l.cx=r.left-b.left+r.width/2;l.cy=r.top-b.top+r.height/2;});};
+    let raf=0;
+    const frame=()=>{raf=0;let mv=false;
+      for(const l of L){
+        l.vy=(l.vy+(l.ty-l.sy)*STIFF)*DAMP;l.vx=(l.vx+(l.tx-l.sx)*STIFF)*DAMP;l.sy+=l.vy;l.sx+=l.vx;
+        if(Math.abs(l.ty-l.sy)>.0008||Math.abs(l.vy)>.0008||Math.abs(l.tx-l.sx)>.0008||Math.abs(l.vx)>.0008)mv=true;else{l.sy=l.ty;l.sx=l.tx;l.vy=l.vx=0;}
+        l.e.style.transform=(l.sy===1&&l.sx===1)?'':'scale('+l.sx.toFixed(4)+','+l.sy.toFixed(4)+')';
+      }
+      if(mv)raf=requestAnimationFrame(frame);};
+    const wake=()=>{if(!raf)raf=requestAnimationFrame(frame);};
+    const aim=(x,y)=>{const b=t.getBoundingClientRect(),mx=x-b.left,my=y-b.top;
+      L.forEach(l=>{const dx=mx-l.cx,dy=(my-l.cy)*1.4,d=Math.hypot(dx,dy);let f=d>=RADIUS?0:1-d/RADIUS;f=f*f*(3-2*f);l.ty=1+STRETCH*f;l.tx=1-SQUEEZE*f;});wake();};
+    const release=()=>{L.forEach(l=>{l.ty=1;l.tx=1;});wake();};
+    measure();addEventListener('resize',measure,{passive:true});
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(measure);
+    if(window.ResizeObserver)new ResizeObserver(measure).observe(t);
+    t.addEventListener('mouseenter',measure,{passive:true});
+    t.addEventListener('mousemove',e=>aim(e.clientX,e.clientY),{passive:true});
+    t.addEventListener('mouseleave',release,{passive:true});
+    t.addEventListener('touchstart',e=>{measure();aim(e.touches[0].clientX,e.touches[0].clientY);},{passive:true});
+    t.addEventListener('touchmove',e=>aim(e.touches[0].clientX,e.touches[0].clientY),{passive:true});
+    t.addEventListener('touchend',release,{passive:true});
+    /* touch screens: one stretch wave rolls through the name when it scrolls into view */
+    if(touch&&'IntersectionObserver' in window){let going=false;
+      new IntersectionObserver(en=>{if(!en[0].isIntersecting||going)return;going=true;measure();const w=t.getBoundingClientRect().width,t0=performance.now(),D=1700,R=RADIUS*.8;
+        (function step(now){const k=Math.min(1,(now-t0)/D),x=-R+k*(w+R*2);L.forEach(l=>{const d=Math.abs(x-l.cx);let f=d>=R?0:1-d/R;f=f*f*(3-2*f);l.ty=1+STRETCH*f;l.tx=1-SQUEEZE*f;});wake();if(k<1)requestAnimationFrame(step);else{release();going=false;}})(t0);
+      },{threshold:.6}).observe(t);}
+  })();
+
+
+  const PLANS={
+    organic:[
+      {n:'Local SEO',d:'Get found in your city: Google Maps, local search and reviews.',m:499,f:['Google Business Profile optimisation','Up to 15 target keywords','On-page SEO fixes','Local citations & listings','Monthly ranking report'],cta:'Get started',slug:'organic/local-seo'},
+      {n:'Growth SEO',d:'Steady organic traffic growth for businesses ready to scale.',m:999,pop:1,f:['Everything in Local SEO','Up to 40 target keywords','Technical SEO audit & fixes','4 SEO blog articles / month','Quality link building'],cta:'Choose Growth',slug:'organic/growth-seo'},
+      {n:'Authority SEO',d:'Own the top positions in your market with content and authority.',m:1999,f:['Everything in Growth SEO','100+ target keywords','8 articles / month + content strategy','Premium backlinks & digital PR','Dedicated SEO manager'],cta:'Talk to an expert',slug:'organic/authority-seo'}],
+    paid:[
+      {n:'Starter Ads',d:'Launch profitable campaigns on the one platform that fits you best.',m:599,f:['Google Ads or Meta Ads','Up to $3,000 ad spend managed','Campaign & audience setup','Conversion tracking','Monthly performance report'],cta:'Get started',slug:'paid/starter-ads'},
+      {n:'Growth Ads',d:'Google and Meta working together to bring in leads every day.',m:1199,pop:1,f:['Google Ads + Meta Ads','Up to $10,000 ad spend managed','A/B tested ad creatives','Retargeting campaigns','Bi-weekly reporting'],cta:'Choose Growth',slug:'paid/growth-ads'},
+      {n:'Scale Ads',d:'Full-funnel advertising across every channel your buyers use.',m:2299,f:['Google, Meta, LinkedIn & TikTok','Up to $30,000 ad spend managed','Landing page optimisation','Dedicated ads manager','Weekly strategy calls'],cta:'Talk to an expert',slug:'paid/scale-ads'}]};
+
 /* ---- motion ---- */
 if(window.gsap&&window.ScrollTrigger){gsap.registerPlugin(ScrollTrigger);
   if(window.Lenis&&!reduce){const lenis=new Lenis({lerp:.1,smoothWheel:true});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);window.__lenis=lenis;}
