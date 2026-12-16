@@ -71,7 +71,7 @@ body.has-cursor,body.has-cursor a,body.has-cursor button,body.has-cursor label,b
 .skel-line{height:10px;border-radius:6px;background:linear-gradient(100deg,rgba(255,255,255,.06) 30%,rgba(255,255,255,.22) 50%,rgba(255,255,255,.06) 70%);background-size:200% 100%;animation:shimmer 1.3s linear infinite;width:160px;margin-top:10px}
 @keyframes shimmer{to{background-position:-200% 0}}
 .progress{position:fixed;top:0;left:0;right:0;height:3px;background:var(--grad);transform:scaleX(0);transform-origin:left;z-index:9996}
-.fallback .loader,.reduce .loader,.reduce .wipe{display:none}
+.fallback .loader,.reduce .loader,.reduce .wipe,.seen .loader{display:none}
 
 /* ---------- nav ---------- */
 .nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:900;width:min(1180px,calc(100% - 28px));display:flex;align-items:center;justify-content:space-between;padding:8px 10px 8px 20px;border-radius:999px;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
@@ -1492,6 +1492,50 @@ html[data-theme=dark] .abg{background:linear-gradient(145deg,rgba(255,255,255,.1
 .pg-sec.hz .ab-card{flex:none;width:min(430px,32vw);min-height:min(330px,40vh)}
 .hz-hint{display:none}
 .pg-sec.hz .hz-hint{display:block;margin-top:18px;font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+
+/* ---- feature panel visuals ---- */
+.abv-img,.abv-brand{position:absolute;inset:14px;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(17,16,19,.08)}
+.abv-img img{width:100%;height:100%;object-fit:cover;object-position:0 0;display:block}
+.abv-brand{padding:8% 9%;display:flex;flex-direction:column;justify-content:space-between;color:#111013}
+.abv-brand>img{height:clamp(26px,3vw,38px);width:auto;align-self:flex-start}
+.bsws{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.bsws i{display:block;aspect-ratio:1/1.35;border-radius:14px}
+.bty{display:flex;align-items:flex-end;gap:16px}
+.bty b{font:600 clamp(3.2rem,6.5vw,5.6rem)/.85 var(--serif);letter-spacing:-.05em}
+.bty span{font:500 11px/1.8 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#6b6573}
+.abv .bit{z-index:2}
+.abv .cap{position:absolute;left:24px;bottom:22px;z-index:2;font:500 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#fff;background:rgba(17,16,19,.66);padding:7px 12px;border-radius:99px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+
+/* ---- services: cards with visuals ---- */
+.sv-items{display:grid;gap:26px}
+.sv-item,.sv-item:first-child{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:clamp(26px,3.6vw,52px);align-items:center;padding:clamp(28px,3.6vw,52px);border:0;border-radius:36px;background:var(--blush);overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+.sv-num{right:22px;top:6px;font-size:clamp(7rem,13vw,13rem);color:rgba(17,16,19,.045)}
+.sv-ic{width:54px;height:54px;border-radius:17px;display:grid;place-items:center;background:var(--grad);color:#fff;margin-bottom:22px;box-shadow:0 14px 26px -16px rgba(238,122,95,.8)}
+.sv-item h2{font-size:clamp(1.9rem,3.3vw,3.1rem);margin:14px 0 14px}
+.sv-subs{grid-template-columns:1fr;margin-top:26px}
+.sv-subs li{padding:13px 0;font-size:1rem}
+.sv-subs li i{margin-left:auto;font-style:normal;color:var(--orange-d);opacity:0;transform:translateX(-8px);transition:opacity .3s,transform .4s cubic-bezier(.2,.8,.2,1)}
+.sv-subs li:hover i{opacity:1;transform:none}
+.sv-cta{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:30px}
+.sv-go{margin-top:0}
+.sv-more{display:inline-flex;gap:8px;font:500 14px var(--sans);border-bottom:1px solid currentColor;padding-bottom:2px;transition:color .25s,gap .3s}
+.sv-more:hover{color:var(--orange-d);gap:12px}
+.sv-vis{position:relative}
+.sv-stack,.sv-phones{position:relative;aspect-ratio:1/.98;width:100%}
+.sv-stack .ab-win.w2{top:auto;bottom:0}
+.sv-phone{position:absolute;width:42%;aspect-ratio:9/18.4;border-radius:32px;background:#111013;padding:7px;box-shadow:0 40px 70px -35px rgba(17,16,19,.6)}
+.sv-phone img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:25px;display:block}
+.sv-phone.p1{left:8%;top:0}.sv-phone.p2{right:8%;bottom:0;z-index:2}
+@media(max-width:1000px){.sv-item,.sv-item:first-child{grid-template-columns:1fr}.sv-stack,.sv-phones{max-width:520px;margin:0 auto}}
+/* ---- tools & platforms: counter-moving rows ---- */
+.pg-dark{overflow:hidden}
+.mq3{display:grid;gap:14px;margin-inline:calc(50% - 50vw);-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.mq3-row{overflow:hidden}
+.mq3-in{display:flex;gap:14px;width:max-content;padding-right:14px;will-change:transform}
+.mq3-chip{white-space:nowrap;padding:16px 28px;border-radius:99px;font:500 clamp(15px,1.5vw,21px) var(--serif);letter-spacing:-.01em;color:#f6f2f8;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);transition:background .3s,color .3s,box-shadow .3s,transform .45s cubic-bezier(.2,.8,.2,1)}
+.mq3-chip:hover{background:#f6f2f8;color:#111013;box-shadow:none;transform:translateY(-4px)}
+.sv-stack .ab-win,.ab-stack .ab-win{width:80%}
+.sv-stack .ab-win.w1{left:0}.sv-stack .ab-win.w2{right:0}
+@media(max-width:1280px){.sv-wrap{grid-template-columns:minmax(0,1fr)}.sv-nav{display:none}}
 </style>
 </head>
 <body>
@@ -1499,11 +1543,7 @@ html[data-theme=dark] .abg{background:linear-gradient(145deg,rgba(255,255,255,.1
 <div class="progress" aria-hidden="true"></div>
 <div class="cursor" aria-hidden="true"><div class="cursor-dot"></div><div class="cursor-ring"><span></span></div></div>
 <div class="wipe" aria-hidden="true"><span></span></div>
-<div class="loader" aria-hidden="true">
-  <div class="ld-top"><div><img src="assets/brand/logo-white.png" alt=""><div class="skel-line"></div></div><span class="mono" style="color:#a29cab">Loading the good stuff</span></div>
-  <div style="position:relative"><div class="ld-count">00</div><div class="ld-bar"><i></i></div></div>
-</div>
-<script>(function(){var s=0;try{s=sessionStorage.getItem('sis-seen')}catch(e){}window.__fxQuick=!!s;window.__fxHold=(s?.7:1.3)+.45;setTimeout(function(){var l=document.querySelector('.loader');if(l)l.style.display='none';document.body.style.overflow=''},7000);})();</script>
+<script>(function(){var n=null;try{n=sessionStorage.getItem('sis-arrive');sessionStorage.removeItem('sis-arrive');}catch(e){}try{if(sessionStorage.getItem('sis-seen'))document.documentElement.classList.add('seen');sessionStorage.setItem('sis-seen','1');}catch(e){}window.__fxArrive=n;window.__fxHold=n?.5:0;if(n){var w=document.querySelector('.wipe');if(w){w.style.transformOrigin='top';w.style.transform='scaleY(1)';var s=w.querySelector('span');s.textContent=n;s.style.opacity='1';}}})();</script>
 <header class="nav glass">
   <a class="logo" href="index.html" data-label="Top" aria-label="Systematic IT Solutions, home"><img src="assets/brand/logo-dark.webp" alt="Systematic IT Solutions" width="155" height="34"></a>
   <nav aria-label="Primary"><ul>
@@ -1557,21 +1597,21 @@ html[data-theme=dark] .abg{background:linear-gradient(145deg,rgba(255,255,255,.1
   <div class="kin" aria-hidden="true">Innovation</div>
   <div class="wrap">
     <div><p class="label" data-rv>Next-gen technology</p><h2 data-rv>Future-ready <em>innovation.</em></h2><p class="d" data-rv>We use current AI and modern frameworks to build digital solutions that stay ahead of the curve, combining technical rigor with creative exploration.</p><div class="ab-tags" data-rv><i>Neural architectures</i><i>Cloud ecosystems</i><i>AI integration</i><i>Scalable core</i></div></div>
-    <div class="abg" data-depth><div class="core">AI</div><span class="bit k" style="left:8%;top:14%">ML</span><span class="bit" style="right:10%;top:22%">Core</span><span class="bit k" style="left:14%;bottom:20%">NLP</span><span class="bit" style="right:14%;bottom:14%">Vision</span><span class="coord mono">01.00.42 / LN.73.99</span></div>
+    <div class="abg abv" data-depth><div class="abv-img"><img src="assets/proof/amar/ai-01.webp" alt="Google AI Mode recommending Amar Towing for towing in West Covina" loading="lazy"></div><span class="bit k" style="left:5%;top:6%">Google AI Mode</span><span class="bit" style="right:5%;top:16%">Recommended</span><span class="cap">Amar Towing, West Covina</span></div>
   </div>
 </section>
 <section class="ab-panel alt rev">
   <div class="kin" aria-hidden="true">Performance</div>
   <div class="wrap">
     <div><p class="label" data-rv>Strategic impact</p><h2 data-rv>Strategy that shows up in <em>revenue.</em></h2><p class="d" data-rv>Our data-driven approach makes sure every pixel and every line of code turns into measurable business results. We optimise for conversions and long-term value.</p><div class="ab-tags" data-rv><i>Conversion optimisation</i><i>Performance audits</i><i>Revenue ops</i></div></div>
-    <div class="abg" data-depth><div class="core">ROI</div><span class="bit k" style="left:10%;top:16%">Scale</span><span class="bit" style="right:8%;top:20%">Growth</span><span class="bit k" style="left:16%;bottom:18%">Speed</span><span class="bit" style="right:12%;bottom:16%">Calls</span><span class="coord mono">X: 24.88 / Y: 91.12</span></div>
+    <div class="abg abv" data-depth><div class="abv-img"><img src="assets/proof/amar/stats-01.webp" alt="Google Search Console showing 52.3K clicks and 5.81M impressions over 16 months" loading="lazy" style="object-position:0 12%"></div><span class="bit k" style="left:5%;top:6%">Search Console</span><span class="bit" style="right:5%;top:16%">16 months</span><span class="cap">Real client results</span></div>
   </div>
 </section>
 <section class="ab-panel">
   <div class="kin" aria-hidden="true">Synergy</div>
   <div class="wrap">
     <div><p class="label" data-rv>Creative brand synergy</p><h2 data-rv>Identities that <em>resonate.</em></h2><p class="d" data-rv>We blend storytelling with technical excellence to create digital identities that resonate with their audience. We build brands that speak clearly.</p><div class="ab-tags" data-rv><i>Visual storytelling</i><i>Unified identity systems</i><i>Brand identity</i></div></div>
-    <div class="abg" data-depth><div class="core">Brand</div><span class="bit k" style="left:9%;top:15%">Story</span><span class="bit" style="right:9%;top:24%">Craft</span><span class="bit k" style="left:12%;bottom:22%">Inspire</span><span class="bit" style="right:12%;bottom:13%">Resonate</span><span class="coord mono">SYNERGY.V1 / BRAND.CORE</span></div>
+    <div class="abg abv" data-depth><div class="abv-brand"><img src="assets/brand/logo-dark.webp" alt="Systematic IT Solutions logo"><div class="bsws"><i style="background:#f99d4e"></i><i style="background:#ee7a5f"></i><i style="background:#e93b6e"></i><i style="background:#19a9b0"></i><i style="background:#111013"></i></div><div class="bty"><b>Aa</b><span>Outfit<br>Geist<br>Geist Mono</span></div></div><span class="bit k" style="right:5%;top:6%">Palette</span><span class="bit" style="right:5%;top:16%">Type</span><span class="cap">Our own identity system</span></div>
   </div>
 </section>
 
@@ -1615,6 +1655,11 @@ html[data-theme=dark] .abg{background:linear-gradient(145deg,rgba(255,255,255,.1
   const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
   const NAMES={'index.html':'Home','about.html':'About Us','services.html':'Services','portfolio.html':'Portfolio','contact.html':'Contact Us'};
   let busy=false;const here=()=>location.pathname.split('/').pop()||'index.html';
+  /* arriving from another page: the curtain is already covering the screen, lift it */
+  if(window.__fxArrive){
+    if(!window.gsap){w.style.transform='scaleY(0)';wl.style.opacity='0';}
+    else{gsap.set(w,{scaleY:1,transformOrigin:'top'});gsap.timeline({delay:.12}).to(wl,{opacity:0,duration:.25}).to(w,{scaleY:0,duration:.8,ease:'power4.inOut'}).set(w,{pointerEvents:'none'});}
+  }
   addEventListener('pageshow',e=>{if(e.persisted){busy=false;if(window.gsap){gsap.set(w,{scaleY:0,pointerEvents:'none'});gsap.set(wl,{opacity:0});}}});
   document.addEventListener('click',e=>{
     if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
@@ -1626,28 +1671,16 @@ html[data-theme=dark] .abg{background:linear-gradient(145deg,rgba(255,255,255,.1
     e.preventDefault();if(busy)return;busy=true;
     try{sessionStorage.setItem('sis-seen','1');}catch(x){}
     if(reduce||!window.gsap){location.href=u.href;return;}
+    try{sessionStorage.setItem('sis-arrive',NAMES[f]);}catch(x){}
     wl.textContent=NAMES[f];
     gsap.timeline().set(w,{transformOrigin:'bottom',pointerEvents:'auto'}).to(w,{scaleY:1,duration:.6,ease:'power4.inOut'}).to(wl,{opacity:1,duration:.25},'-=.2').add(()=>{location.href=u.href;},'+=.2');
   });
 })();
 (function(){
   const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
-  const ldr=document.querySelector('.loader');
-  if(!window.gsap){if(ldr)ldr.style.display='none';return;}
+  if(!window.gsap)return;
   if(window.ScrollTrigger){gsap.registerPlugin(ScrollTrigger);
     const pr=document.querySelector('.progress');if(pr)ScrollTrigger.create({start:0,end:'max',onUpdate:s=>gsap.set(pr,{scaleX:s.progress})});}
-  /* loader curtain */
-  if(ldr){
-    if(reduce){ldr.style.display='none';}
-    else{
-      const lc=ldr.querySelector('.ld-count'),lb=ldr.querySelector('.ld-bar i'),st={n:0},q=window.__fxQuick;
-      document.body.style.overflow='hidden';
-      const done=()=>{ldr.style.display='none';document.body.style.overflow='';try{sessionStorage.setItem('sis-seen','1');}catch(e){}if(window.ScrollTrigger)ScrollTrigger.refresh();};
-      gsap.to(st,{n:100,duration:q?.7:1.3,ease:'power2.inOut',
-        onUpdate:()=>{lc.textContent=String(Math.round(st.n)).padStart(2,'0');lb.style.transform='scaleX('+st.n/100+')';},
-        onComplete:()=>{(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{gsap.set(ldr,{pointerEvents:'none'});gsap.to(ldr,{yPercent:-100,duration:.9,ease:'power4.inOut',onComplete:done});});}});
-    }
-  }
   /* custom cursor */
   if(fine&&!reduce){
     document.body.classList.add('has-cursor');
@@ -1955,6 +1988,11 @@ let lenis=null;
     const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
     const NAMES={'index.html':'Home','about.html':'About Us','services.html':'Services','portfolio.html':'Portfolio','contact.html':'Contact Us'};
     let busy=false;const here=()=>location.pathname.split('/').pop()||'index.html';
+    /* arriving from another page: the curtain is already covering the screen, lift it */
+    if(window.__fxArrive){
+      if(!window.gsap){w.style.transform='scaleY(0)';wl.style.opacity='0';}
+      else{gsap.set(w,{scaleY:1,transformOrigin:'top'});gsap.timeline({delay:.12}).to(wl,{opacity:0,duration:.25}).to(w,{scaleY:0,duration:.8,ease:'power4.inOut'}).set(w,{pointerEvents:'none'});}
+    }
     addEventListener('pageshow',e=>{if(e.persisted){busy=false;if(window.gsap){gsap.set(w,{scaleY:0,pointerEvents:'none'});gsap.set(wl,{opacity:0});}}});
     document.addEventListener('click',e=>{
       if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
@@ -1966,6 +2004,7 @@ let lenis=null;
       e.preventDefault();if(busy)return;busy=true;
       try{sessionStorage.setItem('sis-seen','1');}catch(x){}
       if(reduce||!window.gsap){location.href=u.href;return;}
+      try{sessionStorage.setItem('sis-arrive',NAMES[f]);}catch(x){}
       wl.textContent=NAMES[f];
       gsap.timeline().set(w,{transformOrigin:'bottom',pointerEvents:'auto'}).to(w,{scaleY:1,duration:.6,ease:'power4.inOut'}).to(wl,{opacity:1,duration:.25},'-=.2').add(()=>{location.href=u.href;},'+=.2');
     });

@@ -71,7 +71,7 @@ body.has-cursor,body.has-cursor a,body.has-cursor button,body.has-cursor label,b
 .skel-line{height:10px;border-radius:6px;background:linear-gradient(100deg,rgba(255,255,255,.06) 30%,rgba(255,255,255,.22) 50%,rgba(255,255,255,.06) 70%);background-size:200% 100%;animation:shimmer 1.3s linear infinite;width:160px;margin-top:10px}
 @keyframes shimmer{to{background-position:-200% 0}}
 .progress{position:fixed;top:0;left:0;right:0;height:3px;background:var(--grad);transform:scaleX(0);transform-origin:left;z-index:9996}
-.fallback .loader,.reduce .loader,.reduce .wipe{display:none}
+.fallback .loader,.reduce .loader,.reduce .wipe,.seen .loader{display:none}
 
 /* ---------- nav ---------- */
 .nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:900;width:min(1180px,calc(100% - 28px));display:flex;align-items:center;justify-content:space-between;padding:8px 10px 8px 20px;border-radius:999px;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
@@ -1492,6 +1492,50 @@ html[data-theme=dark] .abg{background:linear-gradient(145deg,rgba(255,255,255,.1
 .pg-sec.hz .ab-card{flex:none;width:min(430px,32vw);min-height:min(330px,40vh)}
 .hz-hint{display:none}
 .pg-sec.hz .hz-hint{display:block;margin-top:18px;font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+
+/* ---- feature panel visuals ---- */
+.abv-img,.abv-brand{position:absolute;inset:14px;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(17,16,19,.08)}
+.abv-img img{width:100%;height:100%;object-fit:cover;object-position:0 0;display:block}
+.abv-brand{padding:8% 9%;display:flex;flex-direction:column;justify-content:space-between;color:#111013}
+.abv-brand>img{height:clamp(26px,3vw,38px);width:auto;align-self:flex-start}
+.bsws{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.bsws i{display:block;aspect-ratio:1/1.35;border-radius:14px}
+.bty{display:flex;align-items:flex-end;gap:16px}
+.bty b{font:600 clamp(3.2rem,6.5vw,5.6rem)/.85 var(--serif);letter-spacing:-.05em}
+.bty span{font:500 11px/1.8 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#6b6573}
+.abv .bit{z-index:2}
+.abv .cap{position:absolute;left:24px;bottom:22px;z-index:2;font:500 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#fff;background:rgba(17,16,19,.66);padding:7px 12px;border-radius:99px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+
+/* ---- services: cards with visuals ---- */
+.sv-items{display:grid;gap:26px}
+.sv-item,.sv-item:first-child{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:clamp(26px,3.6vw,52px);align-items:center;padding:clamp(28px,3.6vw,52px);border:0;border-radius:36px;background:var(--blush);overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+.sv-num{right:22px;top:6px;font-size:clamp(7rem,13vw,13rem);color:rgba(17,16,19,.045)}
+.sv-ic{width:54px;height:54px;border-radius:17px;display:grid;place-items:center;background:var(--grad);color:#fff;margin-bottom:22px;box-shadow:0 14px 26px -16px rgba(238,122,95,.8)}
+.sv-item h2{font-size:clamp(1.9rem,3.3vw,3.1rem);margin:14px 0 14px}
+.sv-subs{grid-template-columns:1fr;margin-top:26px}
+.sv-subs li{padding:13px 0;font-size:1rem}
+.sv-subs li i{margin-left:auto;font-style:normal;color:var(--orange-d);opacity:0;transform:translateX(-8px);transition:opacity .3s,transform .4s cubic-bezier(.2,.8,.2,1)}
+.sv-subs li:hover i{opacity:1;transform:none}
+.sv-cta{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:30px}
+.sv-go{margin-top:0}
+.sv-more{display:inline-flex;gap:8px;font:500 14px var(--sans);border-bottom:1px solid currentColor;padding-bottom:2px;transition:color .25s,gap .3s}
+.sv-more:hover{color:var(--orange-d);gap:12px}
+.sv-vis{position:relative}
+.sv-stack,.sv-phones{position:relative;aspect-ratio:1/.98;width:100%}
+.sv-stack .ab-win.w2{top:auto;bottom:0}
+.sv-phone{position:absolute;width:42%;aspect-ratio:9/18.4;border-radius:32px;background:#111013;padding:7px;box-shadow:0 40px 70px -35px rgba(17,16,19,.6)}
+.sv-phone img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:25px;display:block}
+.sv-phone.p1{left:8%;top:0}.sv-phone.p2{right:8%;bottom:0;z-index:2}
+@media(max-width:1000px){.sv-item,.sv-item:first-child{grid-template-columns:1fr}.sv-stack,.sv-phones{max-width:520px;margin:0 auto}}
+/* ---- tools & platforms: counter-moving rows ---- */
+.pg-dark{overflow:hidden}
+.mq3{display:grid;gap:14px;margin-inline:calc(50% - 50vw);-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.mq3-row{overflow:hidden}
+.mq3-in{display:flex;gap:14px;width:max-content;padding-right:14px;will-change:transform}
+.mq3-chip{white-space:nowrap;padding:16px 28px;border-radius:99px;font:500 clamp(15px,1.5vw,21px) var(--serif);letter-spacing:-.01em;color:#f6f2f8;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);transition:background .3s,color .3s,box-shadow .3s,transform .45s cubic-bezier(.2,.8,.2,1)}
+.mq3-chip:hover{background:#f6f2f8;color:#111013;box-shadow:none;transform:translateY(-4px)}
+.sv-stack .ab-win,.ab-stack .ab-win{width:80%}
+.sv-stack .ab-win.w1{left:0}.sv-stack .ab-win.w2{right:0}
+@media(max-width:1280px){.sv-wrap{grid-template-columns:minmax(0,1fr)}.sv-nav{display:none}}
 </style>
 </head>
 <body>
@@ -1499,11 +1543,7 @@ html[data-theme=dark] .abg{background:linear-gradient(145deg,rgba(255,255,255,.1
 <div class="progress" aria-hidden="true"></div>
 <div class="cursor" aria-hidden="true"><div class="cursor-dot"></div><div class="cursor-ring"><span></span></div></div>
 <div class="wipe" aria-hidden="true"><span></span></div>
-<div class="loader" aria-hidden="true">
-  <div class="ld-top"><div><img src="assets/brand/logo-white.png" alt=""><div class="skel-line"></div></div><span class="mono" style="color:#a29cab">Loading the good stuff</span></div>
-  <div style="position:relative"><div class="ld-count">00</div><div class="ld-bar"><i></i></div></div>
-</div>
-<script>(function(){var s=0;try{s=sessionStorage.getItem('sis-seen')}catch(e){}window.__fxQuick=!!s;window.__fxHold=(s?.7:1.3)+.45;setTimeout(function(){var l=document.querySelector('.loader');if(l)l.style.display='none';document.body.style.overflow=''},7000);})();</script>
+<script>(function(){var n=null;try{n=sessionStorage.getItem('sis-arrive');sessionStorage.removeItem('sis-arrive');}catch(e){}try{if(sessionStorage.getItem('sis-seen'))document.documentElement.classList.add('seen');sessionStorage.setItem('sis-seen','1');}catch(e){}window.__fxArrive=n;window.__fxHold=n?.5:0;if(n){var w=document.querySelector('.wipe');if(w){w.style.transformOrigin='top';w.style.transform='scaleY(1)';var s=w.querySelector('span');s.textContent=n;s.style.opacity='1';}}})();</script>
 <header class="nav glass">
   <a class="logo" href="index.html" data-label="Top" aria-label="Systematic IT Solutions, home"><img src="assets/brand/logo-dark.webp" alt="Systematic IT Solutions" width="155" height="34"></a>
   <nav aria-label="Primary"><ul>
@@ -1543,16 +1583,16 @@ html[data-theme=dark] .abg{background:linear-gradient(145deg,rgba(255,255,255,.1
 <div class="pg-tick" aria-hidden="true"><div class="pg-tick-in"><span>Digital Marketing</span><span>Web Design &amp; Development</span><span>AI Automation &amp; ML</span><span>Enterprise Solutions</span><span>Mobile &amp; UI/UX</span></div></div>
 <section class="pg-sec"><div class="wrap sv-wrap">
   <aside class="sv-nav" aria-label="Service index"><ol><li><a href="#s1" data-i="1">01 &nbsp;Digital Marketing</a></li><li><a href="#s2" data-i="2">02 &nbsp;Web Design & Development</a></li><li><a href="#s3" data-i="3">03 &nbsp;AI Automation & Machine Learning</a></li><li><a href="#s4" data-i="4">04 &nbsp;Enterprise Solutions</a></li><li><a href="#s5" data-i="5">05 &nbsp;Mobile & UI/UX</a></li></ol></aside>
-  <div class="sv-items"><article class="sv-item" id="s1" data-svc="1"><span class="sv-num" aria-hidden="true">01</span><div class="sv-body"><p class="label">Featured service</p><h2>Digital Marketing</h2><p class="d">Marketing that gets measured by the calls it produces: Local SEO, Google Business Profile, ads, email and social.</p><ol class="sv-subs"><li><span>01</span>Marketing Strategy</li><li><span>02</span>Email Marketing</li><li><span>03</span>Google My Business</li><li><span>04</span>Pay Per Click Advertising</li><li><span>05</span>Search Engine Optimization</li><li><span>06</span>Social Media Marketing</li><li><span>07</span>Marketing Services</li></ol><a class="btn grad sv-go magnetic" href="contact.html?svc=1">Start this project <span class="arr">→</span></a></div></article>
-<article class="sv-item" id="s2" data-svc="2"><span class="sv-num" aria-hidden="true">02</span><div class="sv-body"><p class="label">Featured service</p><h2>Web Design &amp; Development</h2><p class="d">Fast, mobile-first websites and web apps, designed around how your customers actually find and use you.</p><ol class="sv-subs"><li><span>01</span>Custom Development</li><li><span>02</span>Custom Web Apps</li><li><span>03</span>E-Commerce Solutions</li><li><span>04</span>Website Redesign</li><li><span>05</span>WordPress Development</li><li><span>06</span>UI/UX Design</li></ol><a class="btn grad sv-go magnetic" href="contact.html?svc=2">Start this project <span class="arr">→</span></a></div></article>
-<article class="sv-item" id="s3" data-svc="3"><span class="sv-num" aria-hidden="true">03</span><div class="sv-body"><p class="label">Featured service</p><h2>AI Automation &amp; Machine Learning</h2><p class="d">Practical AI that answers, predicts and automates the repetitive parts of running your business.</p><ol class="sv-subs"><li><span>01</span>AI Chatbot Development</li><li><span>02</span>Machine Learning Solutions</li><li><span>03</span>AI-Powered Analytics</li><li><span>04</span>Natural Language Processing</li><li><span>05</span>Computer Vision</li><li><span>06</span>AI Consulting &amp; Strategy</li></ol><a class="btn grad sv-go magnetic" href="contact.html?svc=3">Start this project <span class="arr">→</span></a></div></article>
-<article class="sv-item" id="s4" data-svc="4"><span class="sv-num" aria-hidden="true">04</span><div class="sv-body"><p class="label">Featured service</p><h2>Enterprise Solutions</h2><p class="d">Secure, scalable cloud architecture and automated workflows, with reporting pulled straight from your live dashboards.</p><ol class="sv-subs"><li><span>01</span>CRM Automation</li><li><span>02</span>Corporate Branding</li><li><span>03</span>Visual Brand Strategy</li></ol><a class="btn grad sv-go magnetic" href="contact.html?svc=4">Start this project <span class="arr">→</span></a></div></article>
-<article class="sv-item" id="s5" data-svc="5"><span class="sv-num" aria-hidden="true">05</span><div class="sv-body"><p class="label">Featured service</p><h2>Mobile &amp; UI/UX</h2><p class="d">Native and cross-platform mobile experiences, designed so people actually enjoy using them.</p><ol class="sv-subs"><li><span>01</span>App Interface Design</li><li><span>02</span>Mobile App Dev</li><li><span>03</span>Logo Design</li><li><span>04</span>Brand Identity</li></ol><a class="btn grad sv-go magnetic" href="contact.html?svc=5">Start this project <span class="arr">→</span></a></div></article>
+  <div class="sv-items"><article class="sv-item" id="s1" data-svc="1"><span class="sv-num" aria-hidden="true">01</span><div class="sv-body"><div class="sv-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg></div><p class="label">Service 01</p><h2>Digital Marketing</h2><p class="d">Marketing that gets measured by the calls it produces: Local SEO, Google Business Profile, ads, email and social.</p><ol class="sv-subs"><li><span>01</span>Marketing Strategy<i aria-hidden="true">→</i></li><li><span>02</span>Email Marketing<i aria-hidden="true">→</i></li><li><span>03</span>Google My Business<i aria-hidden="true">→</i></li><li><span>04</span>Pay Per Click Advertising<i aria-hidden="true">→</i></li><li><span>05</span>Search Engine Optimization<i aria-hidden="true">→</i></li><li><span>06</span>Social Media Marketing<i aria-hidden="true">→</i></li><li><span>07</span>Marketing Services<i aria-hidden="true">→</i></li></ol><div class="sv-cta"><a class="btn grad sv-go magnetic" href="contact.html?svc=1">Start this project <span class="arr">→</span></a><a class="sv-more" href="portfolio.html">See our work <span aria-hidden="true">→</span></a></div></div><div class="sv-vis"><div class="sv-stack"><div class="ab-win w1"><div class="bar"><i></i><i></i><i></i><span>google.com/maps</span></div><img src="assets/proof/amar/map-01.webp" alt="Google Map Pack results for towing in West Covina" loading="lazy" draggable="false"></div><div class="ab-win w2"><div class="bar"><i></i><i></i><i></i><span>Business Profile</span></div><img src="assets/proof/amar/gmb-01.webp" alt="A Google Business Profile for a towing company" loading="lazy" draggable="false"></div></div></div></article>
+<article class="sv-item" id="s2" data-svc="2"><span class="sv-num" aria-hidden="true">02</span><div class="sv-body"><div class="sv-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="m9 9-2 2.5L9 14M15 9l2 2.5-2 2.5M8 21h8"/></svg></div><p class="label">Service 02</p><h2>Web Design &amp; Development</h2><p class="d">Fast, mobile-first websites and web apps, designed around how your customers actually find and use you.</p><ol class="sv-subs"><li><span>01</span>Custom Development<i aria-hidden="true">→</i></li><li><span>02</span>Custom Web Apps<i aria-hidden="true">→</i></li><li><span>03</span>E-Commerce Solutions<i aria-hidden="true">→</i></li><li><span>04</span>Website Redesign<i aria-hidden="true">→</i></li><li><span>05</span>WordPress Development<i aria-hidden="true">→</i></li><li><span>06</span>UI/UX Design<i aria-hidden="true">→</i></li></ol><div class="sv-cta"><a class="btn grad sv-go magnetic" href="contact.html?svc=2">Start this project <span class="arr">→</span></a><a class="sv-more" href="portfolio.html">See our work <span aria-hidden="true">→</span></a></div></div><div class="sv-vis"><div class="sv-stack"><div class="ab-win w1"><div class="bar"><i></i><i></i><i></i><span>ecoclean-mke</span></div><img src="assets/sites/ecoclean-mke.webp" alt="ecoclean-mke website we built" loading="lazy" draggable="false"></div><div class="ab-win w2"><div class="bar"><i></i><i></i><i></i><span>canaliconstruction.com</span></div><img src="assets/sites/canaliconstruction-com.webp" alt="canaliconstruction.com website we built" loading="lazy" draggable="false"></div></div></div></article>
+<article class="sv-item" id="s3" data-svc="3"><span class="sv-num" aria-hidden="true">03</span><div class="sv-body"><div class="sv-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/><path d="M10 12h4"/></svg></div><p class="label">Service 03</p><h2>AI Automation &amp; Machine Learning</h2><p class="d">Practical AI that answers, predicts and automates the repetitive parts of running your business.</p><ol class="sv-subs"><li><span>01</span>AI Chatbot Development<i aria-hidden="true">→</i></li><li><span>02</span>Machine Learning Solutions<i aria-hidden="true">→</i></li><li><span>03</span>AI-Powered Analytics<i aria-hidden="true">→</i></li><li><span>04</span>Natural Language Processing<i aria-hidden="true">→</i></li><li><span>05</span>Computer Vision<i aria-hidden="true">→</i></li><li><span>06</span>AI Consulting &amp; Strategy<i aria-hidden="true">→</i></li></ol><div class="sv-cta"><a class="btn grad sv-go magnetic" href="contact.html?svc=3">Start this project <span class="arr">→</span></a><a class="sv-more" href="portfolio.html">See our work <span aria-hidden="true">→</span></a></div></div><div class="sv-vis"><div class="sv-stack"><div class="ab-win w1"><div class="bar"><i></i><i></i><i></i><span>Google AI Mode</span></div><img src="assets/proof/amar/ai-01.webp" alt="Google AI Mode recommending a local business" loading="lazy" draggable="false"></div><div class="ab-win w2"><div class="bar"><i></i><i></i><i></i><span>AI answers</span></div><img src="assets/proof/amar/llm-01.webp" alt="An AI assistant answer naming a local business" loading="lazy" draggable="false"></div></div></div></article>
+<article class="sv-item" id="s4" data-svc="4"><span class="sv-num" aria-hidden="true">04</span><div class="sv-body"><div class="sv-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/></svg></div><p class="label">Service 04</p><h2>Enterprise Solutions</h2><p class="d">Secure, scalable cloud architecture and automated workflows, with reporting pulled straight from your live dashboards.</p><ol class="sv-subs"><li><span>01</span>CRM Automation<i aria-hidden="true">→</i></li><li><span>02</span>Corporate Branding<i aria-hidden="true">→</i></li><li><span>03</span>Visual Brand Strategy<i aria-hidden="true">→</i></li></ol><div class="sv-cta"><a class="btn grad sv-go magnetic" href="contact.html?svc=4">Start this project <span class="arr">→</span></a><a class="sv-more" href="portfolio.html">See our work <span aria-hidden="true">→</span></a></div></div><div class="sv-vis"><div class="sv-stack"><div class="ab-win w1"><div class="bar"><i></i><i></i><i></i><span>3d-2u.com</span></div><img src="assets/sites/3d-2u-com.webp" alt="3d-2u.com website we built" loading="lazy" draggable="false"></div><div class="ab-win w2"><div class="bar"><i></i><i></i><i></i><span>ace-collision-experts</span></div><img src="assets/sites/ace-collision-experts.webp" alt="ace-collision-experts website we built" loading="lazy" draggable="false"></div></div></div></article>
+<article class="sv-item" id="s5" data-svc="5"><span class="sv-num" aria-hidden="true">05</span><div class="sv-body"><div class="sv-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg></div><p class="label">Service 05</p><h2>Mobile &amp; UI/UX</h2><p class="d">Native and cross-platform mobile experiences, designed so people actually enjoy using them.</p><ol class="sv-subs"><li><span>01</span>App Interface Design<i aria-hidden="true">→</i></li><li><span>02</span>Mobile App Dev<i aria-hidden="true">→</i></li><li><span>03</span>Logo Design<i aria-hidden="true">→</i></li><li><span>04</span>Brand Identity<i aria-hidden="true">→</i></li></ol><div class="sv-cta"><a class="btn grad sv-go magnetic" href="contact.html?svc=5">Start this project <span class="arr">→</span></a><a class="sv-more" href="portfolio.html">See our work <span aria-hidden="true">→</span></a></div></div><div class="sv-vis"><div class="sv-phones"><div class="sv-phone p1"><img src="assets/sites/samhandymangeneralservices-com.webp" alt="A mobile site layout we designed" loading="lazy" draggable="false"></div><div class="sv-phone p2"><img src="assets/sites/bay2bayservices-com.webp" alt="A mobile site layout we designed" loading="lazy" draggable="false"></div></div></div></article>
 </div>
 </div></section>
 <section class="pg-sec pg-dark"><div class="wrap">
-  <div class="pg-head"><div><p class="label" data-rv>Tools &amp; platforms</p><h2 data-rv>What we build <em>with.</em></h2></div><p data-rv>Move your mouse over the sphere to turn it.</p></div>
-  <div class="neb" id="neb" data-cursor="Spin" aria-label="Tools and platforms we work with"></div>
+  <div class="pg-head"><div><p class="label" data-rv>Tools &amp; platforms</p><h2 data-rv>What we build <em>with.</em></h2></div><p data-rv>Hover a row to slow it down.</p></div>
+  <div class="mq3" id="neb" aria-label="Tools and platforms we work with"></div>
 </div></section>
 <section class="pg-sec"><div class="wrap">
   <div class="pg-head"><div><p class="label" data-rv>Questions</p><h2 data-rv>Quick <em>answers.</em></h2></div></div>
@@ -1583,6 +1623,11 @@ html[data-theme=dark] .abg{background:linear-gradient(145deg,rgba(255,255,255,.1
   const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
   const NAMES={'index.html':'Home','about.html':'About Us','services.html':'Services','portfolio.html':'Portfolio','contact.html':'Contact Us'};
   let busy=false;const here=()=>location.pathname.split('/').pop()||'index.html';
+  /* arriving from another page: the curtain is already covering the screen, lift it */
+  if(window.__fxArrive){
+    if(!window.gsap){w.style.transform='scaleY(0)';wl.style.opacity='0';}
+    else{gsap.set(w,{scaleY:1,transformOrigin:'top'});gsap.timeline({delay:.12}).to(wl,{opacity:0,duration:.25}).to(w,{scaleY:0,duration:.8,ease:'power4.inOut'}).set(w,{pointerEvents:'none'});}
+  }
   addEventListener('pageshow',e=>{if(e.persisted){busy=false;if(window.gsap){gsap.set(w,{scaleY:0,pointerEvents:'none'});gsap.set(wl,{opacity:0});}}});
   document.addEventListener('click',e=>{
     if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
@@ -1594,28 +1639,16 @@ html[data-theme=dark] .abg{background:linear-gradient(145deg,rgba(255,255,255,.1
     e.preventDefault();if(busy)return;busy=true;
     try{sessionStorage.setItem('sis-seen','1');}catch(x){}
     if(reduce||!window.gsap){location.href=u.href;return;}
+    try{sessionStorage.setItem('sis-arrive',NAMES[f]);}catch(x){}
     wl.textContent=NAMES[f];
     gsap.timeline().set(w,{transformOrigin:'bottom',pointerEvents:'auto'}).to(w,{scaleY:1,duration:.6,ease:'power4.inOut'}).to(wl,{opacity:1,duration:.25},'-=.2').add(()=>{location.href=u.href;},'+=.2');
   });
 })();
 (function(){
   const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
-  const ldr=document.querySelector('.loader');
-  if(!window.gsap){if(ldr)ldr.style.display='none';return;}
+  if(!window.gsap)return;
   if(window.ScrollTrigger){gsap.registerPlugin(ScrollTrigger);
     const pr=document.querySelector('.progress');if(pr)ScrollTrigger.create({start:0,end:'max',onUpdate:s=>gsap.set(pr,{scaleX:s.progress})});}
-  /* loader curtain */
-  if(ldr){
-    if(reduce){ldr.style.display='none';}
-    else{
-      const lc=ldr.querySelector('.ld-count'),lb=ldr.querySelector('.ld-bar i'),st={n:0},q=window.__fxQuick;
-      document.body.style.overflow='hidden';
-      const done=()=>{ldr.style.display='none';document.body.style.overflow='';try{sessionStorage.setItem('sis-seen','1');}catch(e){}if(window.ScrollTrigger)ScrollTrigger.refresh();};
-      gsap.to(st,{n:100,duration:q?.7:1.3,ease:'power2.inOut',
-        onUpdate:()=>{lc.textContent=String(Math.round(st.n)).padStart(2,'0');lb.style.transform='scaleX('+st.n/100+')';},
-        onComplete:()=>{(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{gsap.set(ldr,{pointerEvents:'none'});gsap.to(ldr,{yPercent:-100,duration:.9,ease:'power4.inOut',onComplete:done});});}});
-    }
-  }
   /* custom cursor */
   if(fine&&!reduce){
     document.body.classList.add('has-cursor');
@@ -1923,6 +1956,11 @@ let lenis=null;
     const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
     const NAMES={'index.html':'Home','about.html':'About Us','services.html':'Services','portfolio.html':'Portfolio','contact.html':'Contact Us'};
     let busy=false;const here=()=>location.pathname.split('/').pop()||'index.html';
+    /* arriving from another page: the curtain is already covering the screen, lift it */
+    if(window.__fxArrive){
+      if(!window.gsap){w.style.transform='scaleY(0)';wl.style.opacity='0';}
+      else{gsap.set(w,{scaleY:1,transformOrigin:'top'});gsap.timeline({delay:.12}).to(wl,{opacity:0,duration:.25}).to(w,{scaleY:0,duration:.8,ease:'power4.inOut'}).set(w,{pointerEvents:'none'});}
+    }
     addEventListener('pageshow',e=>{if(e.persisted){busy=false;if(window.gsap){gsap.set(w,{scaleY:0,pointerEvents:'none'});gsap.set(wl,{opacity:0});}}});
     document.addEventListener('click',e=>{
       if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
@@ -1934,6 +1972,7 @@ let lenis=null;
       e.preventDefault();if(busy)return;busy=true;
       try{sessionStorage.setItem('sis-seen','1');}catch(x){}
       if(reduce||!window.gsap){location.href=u.href;return;}
+      try{sessionStorage.setItem('sis-arrive',NAMES[f]);}catch(x){}
       wl.textContent=NAMES[f];
       gsap.timeline().set(w,{transformOrigin:'bottom',pointerEvents:'auto'}).to(w,{scaleY:1,duration:.6,ease:'power4.inOut'}).to(wl,{opacity:1,duration:.25},'-=.2').add(()=>{location.href=u.href;},'+=.2');
     });
@@ -2008,21 +2047,28 @@ if(HAS){gsap.registerPlugin(ScrollTrigger);
     if(!reduce){const n=$('.sv-num',it);if(n)gsap.fromTo(n,{y:60},{y:-170,ease:'none',scrollTrigger:{trigger:it,start:'top bottom',end:'bottom top',scrub:true}});
       gsap.from($('.sv-body',it),{y:60,opacity:0,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:it,start:'top 82%',once:true}});}
   });
+  $$('.sv-item').forEach(it=>{
+    const vw=$$('.sv-stack .ab-win,.sv-phone',it);if(reduce||!vw.length)return;
+    vw.forEach((w,j)=>{gsap.set(w,{rotate:j?2:-3});gsap.fromTo(w,{yPercent:j?-4:4},{yPercent:j?4:-4,ease:'none',scrollTrigger:{trigger:it,start:'top bottom',end:'bottom top',scrub:true}});});
+    gsap.from(vw,{y:70,opacity:0,duration:1.2,stagger:.15,ease:'power3.out',scrollTrigger:{trigger:it,start:'top 75%',once:true}});
+    if(fine){const vis=$('.sv-vis',it),q=vw.map(w=>({x:gsap.quickTo(w,'x',{duration:1,ease:'power3.out'}),y:gsap.quickTo(w,'y',{duration:1,ease:'power3.out'})}));
+      vis.addEventListener('pointermove',e=>{const r=vis.getBoundingClientRect(),nx=(e.clientX-r.left)/r.width-.5,ny=(e.clientY-r.top)/r.height-.5;q.forEach((o,j)=>{o.x(nx*(j?-24:28));o.y(ny*(j?-24:28));});});
+      vis.addEventListener('pointerleave',()=>q.forEach(o=>{o.x(0);o.y(0);}));}
+  });
   navA.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const t=$(a.getAttribute('href'));if(!t)return;lenis?lenis.scrollTo(t,{offset:-40,duration:1.4}):t.scrollIntoView({behavior:'smooth'});}));
-  /* ---- tag sphere ---- */
+  /* ---- tools & platforms: three counter-moving rows ---- */
   const neb=$('#neb');
   if(neb){
-    const TAGS=['Local SEO','Google Business Profile','Search Console','Map Pack','WordPress','WooCommerce','Shopify','Figma','UI/UX','iOS','Android','AI Chatbots','Machine Learning','NLP','Computer Vision','Analytics','CRM','Cloud','DevOps','PPC','Email','Social','Branding','Automation','E-Commerce','Reporting'];
-    const n=TAGS.length,pts=TAGS.map((t,k)=>{const phi=Math.acos(-1+2*(k+.5)/n),th=Math.sqrt(n*Math.PI)*phi;const e=document.createElement('span');e.className='neb-tag';e.textContent=t;neb.appendChild(e);return{e,x:Math.cos(th)*Math.sin(phi),y:Math.sin(th)*Math.sin(phi),z:Math.cos(phi)};});
-    let ay=0,ax=0,tx=0,ty=0,on=false,vy=.0035;
-    neb.addEventListener('pointermove',e=>{const r=neb.getBoundingClientRect();ty=((e.clientX-r.left)/r.width-.5)*.014;tx=((e.clientY-r.top)/r.height-.5)*.7;});
-    neb.addEventListener('pointerleave',()=>{ty=0;tx=0;});
-    new IntersectionObserver(es=>{on=es[0].isIntersecting;},{threshold:0}).observe(neb);
-    let curv=vy;
-    gsap.ticker.add(()=>{if(!on||reduce)return;curv+=((vy+ty)-curv)*.05;ay+=curv;ax+=(tx-ax)*.05;
-      const R=Math.min(neb.clientWidth*.36,neb.clientHeight*.46),cy=Math.cos(ay),sy=Math.sin(ay),cx=Math.cos(ax),sx=Math.sin(ax);
-      for(const p of pts){let x=p.x*cy-p.z*sy,z=p.x*sy+p.z*cy,y=p.y*cx-z*sx;z=p.y*sx+z*cx;
-        const s=.62+.38*(z+1)/2;p.e.style.transform='translate(-50%,-50%) translate('+(x*R*1.25).toFixed(1)+'px,'+(y*R).toFixed(1)+'px) scale('+s.toFixed(3)+')';p.e.style.opacity=(.18+.82*(z+1)/2).toFixed(3);p.e.style.zIndex=Math.round((z+1)*50);}});
+    const ROWS=[['Local SEO','Google Business Profile','Search Console','Map Pack','PPC','Email Marketing','Social Media','Analytics','Reporting'],
+      ['WordPress','WooCommerce','Shopify','E-Commerce','Figma','UI/UX Design','iOS','Android','Custom Web Apps'],
+      ['AI Chatbots','Machine Learning','NLP','Computer Vision','Automation','CRM','Cloud','DevOps','Branding']];
+    const rows=ROWS.map((r,i)=>{const row=document.createElement('div');row.className='mq3-row';const inn=document.createElement('div');inn.className='mq3-in';
+      inn.innerHTML=r.map(t=>'<span class="mq3-chip">'+esc(t)+'</span>').join('').repeat(4);row.appendChild(inn);neb.appendChild(row);
+      let tw=null;if(!reduce){tw=i%2?gsap.fromTo(inn,{xPercent:-25},{xPercent:0,duration:[70,60,80][i],ease:'none',repeat:-1}):gsap.to(inn,{xPercent:-25,duration:[70,60,80][i],ease:'none',repeat:-1});
+        row.addEventListener('pointerenter',()=>{row._h=1;gsap.to(tw,{timeScale:.12,duration:.6,overwrite:true});});
+        row.addEventListener('pointerleave',()=>{row._h=0;gsap.to(tw,{timeScale:1,duration:.8,overwrite:true});});}
+      return{row,tw};});
+    if(!reduce)ScrollTrigger.create({start:0,end:'max',onUpdate:s=>{const v=Math.abs(s.getVelocity());rows.forEach(o=>{if(o.row._h)return;o.tw.timeScale(1+Math.min(v/200,8));gsap.to(o.tw,{timeScale:1,duration:1.2,delay:.05,overwrite:true});});}});
   }
   /* ---- FAQ ---- */
   $$('.faq-q').forEach(b=>b.addEventListener('click',()=>{const it=b.parentElement,open=!it.classList.contains('on');$$('.faq-i').forEach(f=>{f.classList.remove('on');$('.faq-q',f).setAttribute('aria-expanded','false');});if(open){it.classList.add('on');b.setAttribute('aria-expanded','true');}}));
