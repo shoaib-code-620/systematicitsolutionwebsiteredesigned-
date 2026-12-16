@@ -1466,6 +1466,15 @@ html[data-theme=dark] .pp-cta .btn:not(.grad){background:#f6f2f8;color:#111013}
 </style>
 </head>
 <body>
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"><div class="cursor-dot"></div><div class="cursor-ring"><span></span></div></div>
+<div class="wipe" aria-hidden="true"><span></span></div>
+<div class="loader" aria-hidden="true">
+  <div class="ld-top"><div><img src="assets/brand/logo-white.png" alt=""><div class="skel-line"></div></div><span class="mono" style="color:#a29cab">Loading the good stuff</span></div>
+  <div style="position:relative"><div class="ld-count">00</div><div class="ld-bar"><i></i></div></div>
+</div>
+<script>(function(){var s=0;try{s=sessionStorage.getItem('sis-seen')}catch(e){}window.__fxQuick=!!s;window.__fxHold=(s?.7:1.3)+.45;setTimeout(function(){var l=document.querySelector('.loader');if(l)l.style.display='none';document.body.style.overflow=''},7000);})();</script>
 <header class="nav glass">
   <a class="logo" href="index.html" data-label="Top" aria-label="Systematic IT Solutions, home"><img src="assets/brand/logo-dark.webp" alt="Systematic IT Solutions" width="155" height="34"></a>
   <nav aria-label="Primary"><ul>
@@ -1535,6 +1544,56 @@ html[data-theme=dark] .pp-cta .btn:not(.grad){background:#f6f2f8;color:#111013}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(function(){if(window.__navWipe)return;window.__navWipe=1;
+  const w=document.querySelector('.wipe'),wl=w&&w.querySelector('span');if(!w)return;
+  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const NAMES={'index.html':'Home','about.html':'About Us','services.html':'Services','portfolio.html':'Portfolio','contact.html':'Contact Us'};
+  let busy=false;const here=()=>location.pathname.split('/').pop()||'index.html';
+  addEventListener('pageshow',e=>{if(e.persisted){busy=false;if(window.gsap){gsap.set(w,{scaleY:0,pointerEvents:'none'});gsap.set(wl,{opacity:0});}}});
+  document.addEventListener('click',e=>{
+    if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    const a=e.target.closest&&e.target.closest('a[href]');if(!a||(a.target&&a.target!=='_self')||a.hasAttribute('download'))return;
+    let u;try{u=new URL(a.href,location.href);}catch(x){return;}
+    if(u.origin!==location.origin)return;
+    const f=u.pathname.split('/').pop()||'index.html';
+    if(!NAMES[f]||f===here())return;
+    e.preventDefault();if(busy)return;busy=true;
+    try{sessionStorage.setItem('sis-seen','1');}catch(x){}
+    if(reduce||!window.gsap){location.href=u.href;return;}
+    wl.textContent=NAMES[f];
+    gsap.timeline().set(w,{transformOrigin:'bottom',pointerEvents:'auto'}).to(w,{scaleY:1,duration:.6,ease:'power4.inOut'}).to(wl,{opacity:1,duration:.25},'-=.2').add(()=>{location.href=u.href;},'+=.2');
+  });
+})();
+(function(){
+  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+  const ldr=document.querySelector('.loader');
+  if(!window.gsap){if(ldr)ldr.style.display='none';return;}
+  if(window.ScrollTrigger){gsap.registerPlugin(ScrollTrigger);
+    const pr=document.querySelector('.progress');if(pr)ScrollTrigger.create({start:0,end:'max',onUpdate:s=>gsap.set(pr,{scaleX:s.progress})});}
+  /* loader curtain */
+  if(ldr){
+    if(reduce){ldr.style.display='none';}
+    else{
+      const lc=ldr.querySelector('.ld-count'),lb=ldr.querySelector('.ld-bar i'),st={n:0},q=window.__fxQuick;
+      document.body.style.overflow='hidden';
+      const done=()=>{ldr.style.display='none';document.body.style.overflow='';try{sessionStorage.setItem('sis-seen','1');}catch(e){}if(window.ScrollTrigger)ScrollTrigger.refresh();};
+      gsap.to(st,{n:100,duration:q?.7:1.3,ease:'power2.inOut',
+        onUpdate:()=>{lc.textContent=String(Math.round(st.n)).padStart(2,'0');lb.style.transform='scaleX('+st.n/100+')';},
+        onComplete:()=>{(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{gsap.set(ldr,{pointerEvents:'none'});gsap.to(ldr,{yPercent:-100,duration:.9,ease:'power4.inOut',onComplete:done});});}});
+    }
+  }
+  /* custom cursor */
+  if(fine&&!reduce){
+    document.body.classList.add('has-cursor');
+    const cur=document.querySelector('.cursor'),dot=cur.querySelector('.cursor-dot'),ring=cur.querySelector('.cursor-ring'),lab=ring.querySelector('span');
+    const dx=gsap.quickTo(dot,'x',{duration:.12}),dy=gsap.quickTo(dot,'y',{duration:.12}),rx=gsap.quickTo(ring,'x',{duration:.5,ease:'power3'}),ry=gsap.quickTo(ring,'y',{duration:.5,ease:'power3'});
+    addEventListener('pointermove',e=>{dx(e.clientX);dy(e.clientY);rx(e.clientX);ry(e.clientY);},{passive:true});
+    document.addEventListener('pointerover',e=>{const t=e.target.closest('[data-cursor],a,button,label,input,textarea');const l=t&&t.closest('[data-cursor]');
+      cur.classList.toggle('is-link',!!t&&!l);cur.classList.toggle('has-label',!!l);lab.textContent=l?l.dataset.cursor:'';});
+  }
+})();
+</script>
 <script>
 (function(){
 const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
@@ -1644,7 +1703,7 @@ if(window.gsap&&window.ScrollTrigger){gsap.registerPlugin(ScrollTrigger);
   if(window.Lenis&&!reduce){const lenis=new Lenis({lerp:.1,smoothWheel:true});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);window.__lenis=lenis;}
   $$('[data-n]').forEach(el=>{const n=+el.dataset.n,o={v:0};ScrollTrigger.create({trigger:el,start:'top 95%',once:true,onEnter:()=>gsap.to(o,{v:n,duration:1.6,ease:'expo.out',onUpdate:()=>el.textContent=Math.round(o.v)})});});
   if(!reduce){
-    gsap.from('.pp-hero h1,.pp-hero .lead,.pp-hero .label,.pp-facts',{y:50,opacity:0,duration:1.1,stagger:.1,ease:'expo.out',delay:.15});
+    gsap.from('.pp-hero h1,.pp-hero .lead,.pp-hero .label,.pp-facts',{y:50,opacity:0,duration:1.1,stagger:.1,ease:'expo.out',delay:(window.__fxHold||0)+.15});
     $$('.pp-stackvis figure').forEach((f,i)=>{gsap.from(f,{y:120,opacity:0,duration:1.3,delay:.3+i*.15,ease:'expo.out'});gsap.to(f,{y:(i%2?-1:1)*40,ease:'none',scrollTrigger:{trigger:'.pp-hero',start:'top top',end:'bottom top',scrub:true}});});
     $$('.pp-head').forEach(h=>gsap.fromTo(h.children,{y:40,opacity:0},{y:0,opacity:1,duration:1,stagger:.1,ease:'expo.out',scrollTrigger:{trigger:h,start:'top 88%',once:true}}));
     ScrollTrigger.batch('.pp-card',{start:'top 92%',once:true,onEnter:b=>gsap.fromTo(b,{y:60,opacity:0},{y:0,opacity:1,duration:.9,stagger:.08,ease:'expo.out',clearProps:'transform,opacity'})});

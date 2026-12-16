@@ -1415,10 +1415,16 @@ html[data-theme=dark] .sv-num{color:rgba(255,255,255,.06)}
 .ab-pillar.is-in-view{opacity:1;transform:none}
 .ab-pillar span{font:500 12px var(--mono);color:var(--orange-d);letter-spacing:.1em;padding-top:5px}
 .ab-pillar h3{font-size:1.45rem;margin-bottom:4px}.ab-pillar p{grid-column:2;color:var(--mute);font-size:15.5px}
-.ab-img{position:relative;border-radius:30px;overflow:hidden;aspect-ratio:4/5;background:#1a181d;box-shadow:0 50px 90px -50px rgba(17,16,19,.6)}
-.ab-img img{position:absolute;left:0;top:-10%;width:100%;height:120%;object-fit:cover;will-change:transform}
-.ab-img img.liq-on{filter:url(#liquid)}
-.ab-img figcaption{position:absolute;left:18px;bottom:16px;z-index:2;font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#fff;background:rgba(17,16,19,.55);padding:7px 12px;border-radius:99px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.ab-stack{position:relative;aspect-ratio:4/5;width:100%}
+.ab-win{position:absolute;width:74%;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 40px 70px -38px rgba(17,16,19,.55),0 0 0 1px rgba(17,16,19,.09);transition:box-shadow .5s}
+.ab-win:hover{z-index:5;box-shadow:0 60px 90px -40px rgba(17,16,19,.65),0 0 0 1px rgba(17,16,19,.12)}
+.ab-win .bar{display:flex;align-items:center;gap:6px;height:28px;padding:0 12px;background:#f3eeea;font:500 10px var(--mono);letter-spacing:.04em;color:#6b6573}
+.ab-win .bar i{width:8px;height:8px;border-radius:50%;background:#d9d2cc;flex:none}
+.ab-win .bar span{margin-left:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ab-win img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top}
+.ab-win.w1{left:0;top:0;z-index:1}.ab-win.w2{right:0;top:27%;z-index:2}.ab-win.w3{left:6%;bottom:0;z-index:3}
+.ab-stack figcaption{position:absolute;right:0;bottom:-34px;font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+html[data-theme=dark] .ab-win .bar{background:#241e2d;color:#a29cab}html[data-theme=dark] .ab-win .bar i{background:#3a3344}
 .ab-quote{margin:0 auto;max-width:1100px;border-radius:36px;padding:clamp(40px,6vw,90px);background:var(--blush);text-align:center}
 .ab-quote h2{font-size:clamp(2rem,4.6vw,4.4rem);margin:18px 0 22px}.ab-quote h2 em{font-style:normal;color:var(--orange-d)}
 .ab-quote p{max-width:640px;margin:0 auto;color:var(--mute);font-size:1.1rem}
@@ -1474,9 +1480,30 @@ html[data-theme=dark] .abg{background:linear-gradient(145deg,rgba(255,255,255,.1
 .pgc-cards{grid-template-columns:1fr}
 }
 @media(max-width:640px){.sv-subs{grid-template-columns:1fr}.ab-proc{grid-template-columns:1fr}.ab-card{min-height:0}.pg-hero h1{font-size:clamp(2.5rem,12vw,3.6rem)}}
+
+/* ---- shared effects ---- */
+.sw{display:inline-block;overflow:hidden;vertical-align:top;padding:.08em 0 .16em;margin:-.08em 0 -.16em}
+.sw>span,.sw>em{display:inline-block}
+.ab-card.tilt,.pgc-card.tilt{transition:box-shadow .5s;will-change:transform}
+.pg-sec.hz{min-height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding:92px 0 40px}
+.pg-sec.hz>.wrap{width:100%}
+.pg-sec.hz .pg-head{margin-bottom:26px}
+.pg-sec.hz .ab-proc{display:flex;gap:20px;width:max-content;padding-right:40px}
+.pg-sec.hz .ab-card{flex:none;width:min(430px,32vw);min-height:min(330px,40vh)}
+.hz-hint{display:none}
+.pg-sec.hz .hz-hint{display:block;margin-top:18px;font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 </style>
 </head>
 <body>
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"><div class="cursor-dot"></div><div class="cursor-ring"><span></span></div></div>
+<div class="wipe" aria-hidden="true"><span></span></div>
+<div class="loader" aria-hidden="true">
+  <div class="ld-top"><div><img src="assets/brand/logo-white.png" alt=""><div class="skel-line"></div></div><span class="mono" style="color:#a29cab">Loading the good stuff</span></div>
+  <div style="position:relative"><div class="ld-count">00</div><div class="ld-bar"><i></i></div></div>
+</div>
+<script>(function(){var s=0;try{s=sessionStorage.getItem('sis-seen')}catch(e){}window.__fxQuick=!!s;window.__fxHold=(s?.7:1.3)+.45;setTimeout(function(){var l=document.querySelector('.loader');if(l)l.style.display='none';document.body.style.overflow=''},7000);})();</script>
 <header class="nav glass">
   <a class="logo" href="index.html" data-label="Top" aria-label="Systematic IT Solutions, home"><img src="assets/brand/logo-dark.webp" alt="Systematic IT Solutions" width="155" height="34"></a>
   <nav aria-label="Primary"><ul>
@@ -1502,7 +1529,6 @@ html[data-theme=dark] .abg{background:linear-gradient(145deg,rgba(255,255,255,.1
 </div>
 <main>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="liquid" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence id="liqT" type="fractalNoise" baseFrequency="0.01" numOctaves="2" result="n"/><feDisplacementMap id="liqM" in="SourceGraphic" in2="n" scale="0" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <section class="pg-hero" id="top">
   <div class="pg-bg-grid"></div><div class="pg-spot"></div>
   <div class="wrap">
@@ -1521,7 +1547,7 @@ html[data-theme=dark] .abg{background:linear-gradient(145deg,rgba(255,255,255,.1
     <div class="ab-pillar"><span>02</span><h3>Artistic innovation</h3><p>Design is our language. We make things that do not just look good, they feel right.</p></div>
     <div class="ab-pillar"><span>03</span><h3>Growth focused</h3><p>Our solutions are engineered to scale, helping your brand grow in a competitive market.</p></div>
   </div>
-  <figure class="ab-img" id="abImg" data-rv><img src="assets/brand/hero-visual.webp" alt="Systematic IT Solutions, local search results and the work behind them" loading="lazy"><figcaption>Hover to make it ripple</figcaption></figure>
+  <figure class="ab-stack" id="abStack" data-rv><div class="ab-win w1" data-d="14"><div class="bar"><i></i><i></i><i></i><span>amartowing.com</span></div><img src="assets/sites/amartowing-com.webp" alt="amartowing.com website we built" loading="lazy" draggable="false"></div><div class="ab-win w2" data-d="26"><div class="bar"><i></i><i></i><i></i><span>ecoclean-mke</span></div><img src="assets/sites/ecoclean-mke.webp" alt="ecoclean-mke website we built" loading="lazy" draggable="false"></div><div class="ab-win w3" data-d="8"><div class="bar"><i></i><i></i><i></i><span>fcmsafeservice.com</span></div><img src="assets/sites/fcmsafeservice-com.webp" alt="fcmsafeservice.com website we built" loading="lazy" draggable="false"></div><figcaption>A few of the sites we have built</figcaption></figure>
 </div></section>
 <section class="pg-sec" style="padding-top:0"><div class="wrap">
   <div class="ab-quote" data-rv><p class="label" style="justify-content:center">Philosophy</p><h2>“Simplifying complexity <em>through design.</em>”</h2><p>We believe the best solutions are the ones that feel effortless. Our team works to remove friction and highlight what matters most to your customers.</p></div>
@@ -1583,6 +1609,56 @@ html[data-theme=dark] .abg{background:linear-gradient(145deg,rgba(255,255,255,.1
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(function(){if(window.__navWipe)return;window.__navWipe=1;
+  const w=document.querySelector('.wipe'),wl=w&&w.querySelector('span');if(!w)return;
+  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const NAMES={'index.html':'Home','about.html':'About Us','services.html':'Services','portfolio.html':'Portfolio','contact.html':'Contact Us'};
+  let busy=false;const here=()=>location.pathname.split('/').pop()||'index.html';
+  addEventListener('pageshow',e=>{if(e.persisted){busy=false;if(window.gsap){gsap.set(w,{scaleY:0,pointerEvents:'none'});gsap.set(wl,{opacity:0});}}});
+  document.addEventListener('click',e=>{
+    if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    const a=e.target.closest&&e.target.closest('a[href]');if(!a||(a.target&&a.target!=='_self')||a.hasAttribute('download'))return;
+    let u;try{u=new URL(a.href,location.href);}catch(x){return;}
+    if(u.origin!==location.origin)return;
+    const f=u.pathname.split('/').pop()||'index.html';
+    if(!NAMES[f]||f===here())return;
+    e.preventDefault();if(busy)return;busy=true;
+    try{sessionStorage.setItem('sis-seen','1');}catch(x){}
+    if(reduce||!window.gsap){location.href=u.href;return;}
+    wl.textContent=NAMES[f];
+    gsap.timeline().set(w,{transformOrigin:'bottom',pointerEvents:'auto'}).to(w,{scaleY:1,duration:.6,ease:'power4.inOut'}).to(wl,{opacity:1,duration:.25},'-=.2').add(()=>{location.href=u.href;},'+=.2');
+  });
+})();
+(function(){
+  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+  const ldr=document.querySelector('.loader');
+  if(!window.gsap){if(ldr)ldr.style.display='none';return;}
+  if(window.ScrollTrigger){gsap.registerPlugin(ScrollTrigger);
+    const pr=document.querySelector('.progress');if(pr)ScrollTrigger.create({start:0,end:'max',onUpdate:s=>gsap.set(pr,{scaleX:s.progress})});}
+  /* loader curtain */
+  if(ldr){
+    if(reduce){ldr.style.display='none';}
+    else{
+      const lc=ldr.querySelector('.ld-count'),lb=ldr.querySelector('.ld-bar i'),st={n:0},q=window.__fxQuick;
+      document.body.style.overflow='hidden';
+      const done=()=>{ldr.style.display='none';document.body.style.overflow='';try{sessionStorage.setItem('sis-seen','1');}catch(e){}if(window.ScrollTrigger)ScrollTrigger.refresh();};
+      gsap.to(st,{n:100,duration:q?.7:1.3,ease:'power2.inOut',
+        onUpdate:()=>{lc.textContent=String(Math.round(st.n)).padStart(2,'0');lb.style.transform='scaleX('+st.n/100+')';},
+        onComplete:()=>{(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{gsap.set(ldr,{pointerEvents:'none'});gsap.to(ldr,{yPercent:-100,duration:.9,ease:'power4.inOut',onComplete:done});});}});
+    }
+  }
+  /* custom cursor */
+  if(fine&&!reduce){
+    document.body.classList.add('has-cursor');
+    const cur=document.querySelector('.cursor'),dot=cur.querySelector('.cursor-dot'),ring=cur.querySelector('.cursor-ring'),lab=ring.querySelector('span');
+    const dx=gsap.quickTo(dot,'x',{duration:.12}),dy=gsap.quickTo(dot,'y',{duration:.12}),rx=gsap.quickTo(ring,'x',{duration:.5,ease:'power3'}),ry=gsap.quickTo(ring,'y',{duration:.5,ease:'power3'});
+    addEventListener('pointermove',e=>{dx(e.clientX);dy(e.clientY);rx(e.clientX);ry(e.clientY);},{passive:true});
+    document.addEventListener('pointerover',e=>{const t=e.target.closest('[data-cursor],a,button,label,input,textarea');const l=t&&t.closest('[data-cursor]');
+      cur.classList.toggle('is-link',!!t&&!l);cur.classList.toggle('has-label',!!l);lab.textContent=l?l.dataset.cursor:'';});
+  }
+})();
+</script>
 <script>
 
 (function(){
@@ -1873,6 +1949,28 @@ let lenis=null;
     addEventListener('keydown',e=>{if(e.key==='Escape'){set(false);li.classList.remove('open');if(li.contains(document.activeElement))document.activeElement.blur();}});
   })();
 
+  /* ===== page transitions: curtain between real pages ===== */
+  (function(){if(window.__navWipe)return;window.__navWipe=1;
+    const w=document.querySelector('.wipe'),wl=w&&w.querySelector('span');if(!w)return;
+    const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+    const NAMES={'index.html':'Home','about.html':'About Us','services.html':'Services','portfolio.html':'Portfolio','contact.html':'Contact Us'};
+    let busy=false;const here=()=>location.pathname.split('/').pop()||'index.html';
+    addEventListener('pageshow',e=>{if(e.persisted){busy=false;if(window.gsap){gsap.set(w,{scaleY:0,pointerEvents:'none'});gsap.set(wl,{opacity:0});}}});
+    document.addEventListener('click',e=>{
+      if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+      const a=e.target.closest&&e.target.closest('a[href]');if(!a||(a.target&&a.target!=='_self')||a.hasAttribute('download'))return;
+      let u;try{u=new URL(a.href,location.href);}catch(x){return;}
+      if(u.origin!==location.origin)return;
+      const f=u.pathname.split('/').pop()||'index.html';
+      if(!NAMES[f]||f===here())return;
+      e.preventDefault();if(busy)return;busy=true;
+      try{sessionStorage.setItem('sis-seen','1');}catch(x){}
+      if(reduce||!window.gsap){location.href=u.href;return;}
+      wl.textContent=NAMES[f];
+      gsap.timeline().set(w,{transformOrigin:'bottom',pointerEvents:'auto'}).to(w,{scaleY:1,duration:.6,ease:'power4.inOut'}).to(wl,{opacity:1,duration:.25},'-=.2').add(()=>{location.href=u.href;},'+=.2');
+    });
+  })();
+
 
 const HAS=window.gsap&&window.ScrollTrigger;
 $$('.label').forEach(l=>{if(!HAS||reduce)l.classList.add('lb-in');});
@@ -1884,25 +1982,46 @@ if(HAS){gsap.registerPlugin(ScrollTrigger);
     $$('.magnetic').forEach(el=>{const xt=gsap.quickTo(el,'x',{duration:.7,ease:'elastic.out(1,.5)'}),yt=gsap.quickTo(el,'y',{duration:.7,ease:'elastic.out(1,.5)'});
       el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();xt((e.clientX-(r.left+r.width/2))*.3);yt((e.clientY-(r.top+r.height/2))*.4);});
       el.addEventListener('pointerleave',()=>{xt(0);yt(0);});});
+    $$('h2[data-rv]').forEach(h=>{h.removeAttribute('data-rv');const ws=[];
+      [...h.childNodes].forEach(c=>{
+        if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(p=>{if(!p)return;if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(' '));return;}
+          const o=document.createElement('span'),i=document.createElement('span');o.className='sw';i.textContent=p;o.appendChild(i);f.appendChild(o);ws.push(i);});c.replaceWith(f);}
+        else if(c.nodeType===1){const o=document.createElement('span');o.className='sw';c.replaceWith(o);o.appendChild(c);ws.push(c);}});
+      gsap.set(ws,{yPercent:115});
+      ScrollTrigger.create({trigger:h,start:'top 90%',once:true,onEnter:()=>gsap.to(ws,{yPercent:0,duration:1.1,stagger:.07,ease:'power4.out'})});});
     gsap.set('[data-rv]',{opacity:0,y:44});
     ScrollTrigger.batch('[data-rv]',{start:'top 92%',once:true,onEnter:b=>gsap.to(b,{opacity:1,y:0,duration:.95,stagger:.09,ease:'power3.out',overwrite:true})});
-    $$('.pg-hero h1 .ln>span').forEach((s,i)=>gsap.from(s,{yPercent:110,duration:1.2,delay:.25+i*.14,ease:'power4.out'}));
-    gsap.from('.pg-hero .label,.pg-hero .pg-lead,.pg-hero .sv-quick,.pg-hero .pg-hint',{y:34,opacity:0,duration:1,stagger:.12,delay:.7,ease:'power3.out'});
+    $$('.pg-hero h1 .ln>span').forEach((s,i)=>gsap.from(s,{yPercent:110,duration:1.2,delay:(window.__fxHold||0)+.25+i*.14,ease:'power4.out'}));
+    gsap.from('.pg-hero .label,.pg-hero .pg-lead,.pg-hero .sv-quick,.pg-hero .pg-hint',{y:34,opacity:0,duration:1,stagger:.12,delay:(window.__fxHold||0)+.7,ease:'power3.out'});
     $$('.pg-hero').forEach(h=>{const sp=$('.pg-spot',h);if(sp&&fine)h.addEventListener('pointermove',e=>{const r=h.getBoundingClientRect();sp.style.setProperty('--mx',(e.clientX-r.left)+'px');sp.style.setProperty('--my',(e.clientY-r.top)+'px');});
       const g=$('.pg-bg-grid',h);if(g)gsap.to(g,{yPercent:18,ease:'none',scrollTrigger:{trigger:h,start:'top top',end:'bottom top',scrub:true}});});
-    $$('.pg-tick-in').forEach(t=>{t.innerHTML+=t.innerHTML;gsap.to(t,{xPercent:-50,duration:42,ease:'none',repeat:-1});});
+    $$('.pg-tick-in').forEach(t=>{t.innerHTML+=t.innerHTML;});
     $$('.pg-cta').forEach(c=>{const sp=$('.pg-spot',c);if(sp&&fine)c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();sp.style.setProperty('--mx',(e.clientX-r.left)+'px');sp.style.setProperty('--my',(e.clientY-r.top)+'px');});
       const k=$('.kin',c);if(k)gsap.fromTo(k,{xPercent:6},{xPercent:-26,ease:'none',scrollTrigger:{trigger:c,start:'top bottom',end:'bottom top',scrub:true}});});
+    /* ---- shared extras: tilt, drifting words, velocity ticker ---- */
+    if(fine)$$('.ab-card,.pgc-card').forEach(el=>{el.classList.add('tilt');
+      el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;gsap.to(el,{rotationY:(px-.5)*14,rotationX:-(py-.5)*14,y:-8,transformPerspective:900,duration:.5,ease:'power2.out',overwrite:'auto'});});
+      el.addEventListener('pointerleave',()=>gsap.to(el,{rotationX:0,rotationY:0,y:0,duration:1,ease:'elastic.out(1,.6)',overwrite:'auto'}));});
+    $$('.sv-bigword').forEach(b=>{gsap.from(b,{yPercent:30,opacity:0,duration:1.6,delay:(window.__fxHold||0)+.2,ease:'expo.out'});
+      gsap.to(b,{xPercent:-9,ease:'none',scrollTrigger:{trigger:b.parentElement,start:'top top',end:'bottom top',scrub:true}});
+      if(fine){const bx=gsap.quickTo(b,'x',{duration:1.4,ease:'power3.out'});b.parentElement.addEventListener('pointermove',e=>bx((e.clientX/innerWidth-.5)*-40));}});
+    const ticks=$$('.pg-tick-in').map(t=>({t,tw:gsap.to(t,{xPercent:-50,duration:42,ease:'none',repeat:-1}),sk:gsap.quickTo(t,'skewX',{duration:.5,ease:'power3'})}));
+    let skT=0;
+    if(ticks.length)ScrollTrigger.create({start:0,end:'max',onUpdate:s=>{const v=s.getVelocity();
+      ticks.forEach(o=>{o.tw.timeScale(1+Math.min(Math.abs(v)/160,10));gsap.to(o.tw,{timeScale:1,duration:1.3,delay:.05,overwrite:true});o.sk(gsap.utils.clamp(-14,14,-v/110));});
+      clearTimeout(skT);skT=setTimeout(()=>ticks.forEach(o=>o.sk(0)),140);}});
   }
 
   $$('.ab-pillar').forEach(p=>new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){p.classList.add('is-in-view');o.disconnect();}},{threshold:.2}).observe(p));
   if(reduce)$$('.ab-pillar').forEach(p=>p.classList.add('is-in-view'));
-  /* photo parallax + liquid ripple on hover */
-  const fig=$('#abImg');
-  if(fig&&!reduce){const im=$('img',fig);gsap.fromTo(im,{yPercent:-5},{yPercent:5,ease:'none',scrollTrigger:{trigger:fig,start:'top bottom',end:'bottom top',scrub:true}});
-    const M=$('#liqM'),T=$('#liqT');let off=null;
-    fig.addEventListener('mouseenter',()=>{if(!fine)return;clearTimeout(off);im.classList.add('liq-on');gsap.to(M,{attr:{scale:32},duration:1.2,ease:'power2.out',overwrite:true});gsap.to(T,{attr:{baseFrequency:.02},duration:1.2,ease:'power2.out',overwrite:true});});
-    fig.addEventListener('mouseleave',()=>{gsap.to(M,{attr:{scale:0},duration:.9,ease:'power2.inOut',overwrite:true});gsap.to(T,{attr:{baseFrequency:.01},duration:.9,overwrite:true});off=setTimeout(()=>im.classList.remove('liq-on'),950);});
+  /* client-site stack: scroll drift + gentle mouse depth */
+  const stk=$('#abStack');
+  if(stk&&!reduce){const ws=$$('.ab-win',stk);
+    ws.forEach((w,i)=>{gsap.fromTo(w,{yPercent:(i%2?-5:5)},{yPercent:(i%2?5:-5),ease:'none',scrollTrigger:{trigger:stk,start:'top bottom',end:'bottom top',scrub:true}});
+      gsap.set(w,{rotate:[-3,2.5,-1][i]});});
+    if(fine){const q=ws.map(w=>({x:gsap.quickTo(w,'x',{duration:1,ease:'power3.out'}),y:gsap.quickTo(w,'y',{duration:1,ease:'power3.out'}),d:+w.dataset.d}));
+      stk.addEventListener('pointermove',e=>{const r=stk.getBoundingClientRect(),nx=(e.clientX-r.left)/r.width-.5,ny=(e.clientY-r.top)/r.height-.5;q.forEach(o=>{o.x(nx*o.d*-1.6);o.y(ny*o.d*-1.6);});});
+      stk.addEventListener('pointerleave',()=>q.forEach(o=>{o.x(0);o.y(0);}));}
   }
   /* feature panels: sliding background word, floating chips, tilting glass */
   if(!reduce)$$('.ab-panel').forEach(p=>{
@@ -1914,6 +2033,14 @@ if(HAS){gsap.registerPlugin(ScrollTrigger);
     p.addEventListener('pointerleave',()=>{gsap.to(g,{rotateX:0,rotateY:0,duration:1.1,ease:'elastic.out(1,.4)'});bits.forEach(b=>gsap.to(b,{x:0,y:0,duration:1}));});
     $$('.coord',p).forEach(c=>gsap.to(c,{opacity:.35,duration:1.1,repeat:-1,yoyo:true,ease:'sine.inOut'}));
   });
+
+  /* ---- methodology: pinned horizontal scroll on large screens ---- */
+  (function(){const track=$('.ab-proc');if(!track||reduce||!fine||innerWidth<1001||innerHeight<620)return;
+    const sec=track.closest('.pg-sec');sec.classList.add('hz');
+    sec.querySelector('.wrap').insertAdjacentHTML('beforeend','<p class="hz-hint" aria-hidden="true">Keep scrolling, the cards slide across →</p>');
+    gsap.to(track,{x:()=>-Math.max(0,track.scrollWidth+track.getBoundingClientRect().left-innerWidth+40),ease:'none',
+      scrollTrigger:{trigger:sec,start:'top top',end:()=>'+='+Math.max(400,track.scrollWidth-innerWidth+320),pin:true,scrub:.7,invalidateOnRefresh:true,anticipatePin:1}});
+  })();
 
 }
 addEventListener('load',()=>{try{ScrollTrigger.refresh();}catch(e){}});

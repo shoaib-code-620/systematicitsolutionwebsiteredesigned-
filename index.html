@@ -2958,6 +2958,28 @@ html[data-theme=dark] .mg-foot{background:#f6f2f8;color:#15111b}
     addEventListener('keydown',e=>{if(e.key==='Escape'){set(false);li.classList.remove('open');if(li.contains(document.activeElement))document.activeElement.blur();}});
   })();
 
+  /* ===== page transitions: curtain between real pages ===== */
+  (function(){if(window.__navWipe)return;window.__navWipe=1;
+    const w=document.querySelector('.wipe'),wl=w&&w.querySelector('span');if(!w)return;
+    const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+    const NAMES={'index.html':'Home','about.html':'About Us','services.html':'Services','portfolio.html':'Portfolio','contact.html':'Contact Us'};
+    let busy=false;const here=()=>location.pathname.split('/').pop()||'index.html';
+    addEventListener('pageshow',e=>{if(e.persisted){busy=false;if(window.gsap){gsap.set(w,{scaleY:0,pointerEvents:'none'});gsap.set(wl,{opacity:0});}}});
+    document.addEventListener('click',e=>{
+      if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+      const a=e.target.closest&&e.target.closest('a[href]');if(!a||(a.target&&a.target!=='_self')||a.hasAttribute('download'))return;
+      let u;try{u=new URL(a.href,location.href);}catch(x){return;}
+      if(u.origin!==location.origin)return;
+      const f=u.pathname.split('/').pop()||'index.html';
+      if(!NAMES[f]||f===here())return;
+      e.preventDefault();if(busy)return;busy=true;
+      try{sessionStorage.setItem('sis-seen','1');}catch(x){}
+      if(reduce||!window.gsap){location.href=u.href;return;}
+      wl.textContent=NAMES[f];
+      gsap.timeline().set(w,{transformOrigin:'bottom',pointerEvents:'auto'}).to(w,{scaleY:1,duration:.6,ease:'power4.inOut'}).to(wl,{opacity:1,duration:.25},'-=.2').add(()=>{location.href=u.href;},'+=.2');
+    });
+  })();
+
   /* ===== loader + intro ===== */
   const lc=$('.ld-count'),lb2=$('.ld-bar i'),st={n:0};
   function intro(){
