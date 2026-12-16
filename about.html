@@ -1625,6 +1625,25 @@ html[data-theme=dark] .ctx-form .fld.err{background:rgba(233,59,110,.12)}
 .art-ring{transform-origin:250px 250px;animation:ringspin 70s linear infinite}
 .art-ring.rev{animation-direction:reverse;animation-duration:50s}
 @media(max-width:1000px){.pg-art{display:none}}
+
+.ab-art{width:min(30vw,440px)}
+.ab-art svg.ac-badge{height:auto;aspect-ratio:1}
+.ab-art .ac-chip svg{height:auto}
+.ab-art .ac{position:absolute;border-radius:16px;background:#fff;overflow:hidden;box-shadow:0 34px 60px -30px rgba(17,16,19,.55),0 0 0 1px rgba(17,16,19,.08)}
+.ab-art .ac::before{content:'';position:absolute;left:0;right:0;top:0;height:22px;background:#f1ebe7;background-image:radial-gradient(circle,#f99d4e 3px,transparent 3.5px),radial-gradient(circle,#ee7a5f 3px,transparent 3.5px),radial-gradient(circle,#e93b6e 3px,transparent 3.5px);background-size:12px 22px;background-repeat:no-repeat;background-position:10px 50%,24px 50%,38px 50%;z-index:1}
+.ab-art .ac img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;padding-top:22px;box-sizing:border-box}
+.ab-art .ac1{left:0;top:6%;width:60%;height:38%;transform:rotate(-5deg);z-index:1}
+.ab-art .ac2{right:0;top:26%;width:62%;height:40%;transform:rotate(4deg);z-index:2}
+.ab-art .ac3{left:10%;bottom:2%;width:56%;height:34%;transform:rotate(-2deg);z-index:3}
+.ab-art .ac-chip{position:absolute;z-index:4;background:var(--paper);color:var(--ink);border-radius:16px;padding:12px 16px;box-shadow:0 26px 46px -26px rgba(17,16,19,.55),inset 0 0 0 1px var(--line)}
+.ab-art .ac-chip small{display:block;font:500 9.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.ab-art .ac-chip b{display:block;font:600 1.7rem/1.1 var(--serif);letter-spacing:-.03em;color:var(--orange-d)}
+.ab-art .ac-chip svg{display:block;width:110px;margin-top:4px}
+.ab-art .c1{top:0;right:12%}
+.ab-art .c2{right:-3%;bottom:10%}
+.ab-art .ac-badge{position:absolute;z-index:5;left:2%;bottom:30%;width:28%;border-radius:50%;box-shadow:0 26px 46px -26px rgba(17,16,19,.55),inset 0 0 0 1px var(--line)}
+html[data-theme=dark] .ab-art .ac{background:#1b1622;box-shadow:0 34px 60px -30px #000,0 0 0 1px rgba(255,255,255,.12)}
+html[data-theme=dark] .ab-art .ac::before{background-color:#2a2233}
 </style>
 </head>
 <body>
@@ -1659,7 +1678,14 @@ html[data-theme=dark] .ctx-form .fld.err{background:rgba(233,59,110,.12)}
 <main>
 
 <section class="pg-hero" id="top">
-  <div class="pg-bg-grid"></div><div class="pg-art" data-art="badge"><svg viewBox="0 0 500 500" fill="none"><defs><linearGradient id="ag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f99d4e"/><stop offset=".55" stop-color="#ee7a5f"/><stop offset="1" stop-color="#e93b6e"/></linearGradient></defs><defs><path id="abp" d="M250 250m-170 0a170 170 0 1 1 340 0a170 170 0 1 1-340 0"/></defs><circle class="rad" cx="250" cy="250" r="236" stroke="#ee7a5f" stroke-opacity=".55"/><circle class="rad" cx="250" cy="250" r="236" stroke="#ee7a5f" stroke-opacity=".55"/><circle class="rad" cx="250" cy="250" r="236" stroke="#ee7a5f" stroke-opacity=".55"/><g class="ab-spin"><text font-family="Geist Mono,monospace" font-size="16" fill="currentColor" fill-opacity=".8"><textPath href="#abp" textLength="1060" lengthAdjust="spacing">SYSTEMATIC IT SOLUTIONS · ANAHEIM, CALIFORNIA · SINCE 2012 ·</textPath></text></g><circle class="art-ring rev" cx="250" cy="250" r="128" stroke="currentColor" stroke-opacity=".25" stroke-dasharray="2 8"/><circle cx="250" cy="250" r="92" fill="url(#ag)"/><text x="250" y="238" text-anchor="middle" font-family="Geist Mono,monospace" font-size="12" letter-spacing="3" fill="#fff" fill-opacity=".85">SINCE</text><text x="250" y="282" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="600" font-size="44" letter-spacing="-1" fill="#fff">2012</text></svg></div>
+  <div class="pg-bg-grid"></div><div class="pg-art ab-art" data-art="collage">
+    <div class="ac ac1"><img src="assets/proof/amar/map-01.webp" alt=""></div>
+    <div class="ac ac2"><img src="assets/sites/ecoclean-mke.webp" alt=""></div>
+    <div class="ac ac3"><img src="assets/sites/3d-2u-com.webp" alt=""></div>
+    <div class="ac-chip c1"><small>Map Pack</small><b>#1</b></div>
+    <div class="ac-chip c2"><small>Profile interactions</small><b>+125.4%</b><svg viewBox="0 0 120 30" fill="none"><path class="ac-spark" d="M2 26C16 24 22 18 34 19S52 8 66 12 86 6 118 3" stroke="#ee7a5f" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+    <svg class="ac-badge" viewBox="0 0 200 200" fill="none"><defs><path id="abp" d="M100 100m-78 0a78 78 0 1 1 156 0a78 78 0 1 1-156 0"/><linearGradient id="ag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f99d4e"/><stop offset="1" stop-color="#e93b6e"/></linearGradient></defs><circle cx="100" cy="100" r="98" fill="var(--paper)"/><g class="ab-spin"><text font-family="Geist Mono,monospace" font-size="11.5" fill="currentColor"><textPath href="#abp" textLength="480" lengthAdjust="spacing">SYSTEMATIC IT SOLUTIONS · ANAHEIM · SINCE 2012 ·</textPath></text></g><circle cx="100" cy="100" r="44" fill="url(#ag)"/><path d="M100 80C102 94 106 98 120 100C106 102 102 106 100 120C98 106 94 102 80 100C94 98 98 94 100 80Z" fill="#fff"/></svg>
+  </div>
   <div class="wrap">
     <p class="label">Vision &amp; craft</p>
     <h1><span class="ln"><span>We build meaningful</span></span><span class="ln"><span><em>digital futures.</em></span></span></h1>
@@ -2132,8 +2158,11 @@ if(HAS){gsap.registerPlugin(ScrollTrigger);
         gsap.ticker.add(()=>{if(!on)return;const t=T()*.14;
           ns.forEach((n,i)=>{const a=t+i*Math.PI*2/ns.length;n.setAttribute('transform','translate('+(250+200*Math.cos(a)).toFixed(1)+' '+(250+200*Math.sin(a)).toFixed(1)+')');});
           ds.forEach((d,i)=>{const a=-t*1.5+i*Math.PI*2/ds.length;d.setAttribute('cx',(250+130*Math.cos(a)).toFixed(1));d.setAttribute('cy',(250+130*Math.sin(a)).toFixed(1));});});}
-      if(kind==='badge'&&!reduce){tw.push(gsap.to('.ab-spin',{rotation:360,svgOrigin:'250 250',duration:36,repeat:-1,ease:'none'}));
-        tw.push(gsap.fromTo('.rad',{scale:.42,opacity:.9,svgOrigin:'250 250'},{scale:1,opacity:0,duration:4.2,stagger:1.4,repeat:-1,ease:'none'}));}
+      if(kind==='collage'&&!reduce){
+        $$('.ac,.ac-chip',art).forEach((el,k)=>tw.push(gsap.to(el,{y:(k%2?-1:1)*(10+k*3),rotation:'+='+((k%2?1:-1)*1.6),duration:3.2+k*.5,repeat:-1,yoyo:true,ease:'sine.inOut'})));
+        tw.push(gsap.to('.ab-spin',{rotation:360,svgOrigin:'100 100',duration:30,repeat:-1,ease:'none'}));
+        tw.push(gsap.fromTo('.ac-spark',{strokeDasharray:140,strokeDashoffset:140},{strokeDashoffset:0,duration:1.8,delay:(window.__fxHold||0)+1.2,repeat:-1,repeatDelay:2.4,ease:'power2.inOut'}));
+        gsap.from('.ac,.ac-chip,.ac-badge',{y:60,opacity:0,stagger:.12,duration:1.2,delay:(window.__fxHold||0)+.7,ease:'power3.out'});}
       if(kind==='plane'){const path=$('#pl-path'),trail=$('#pl-trail'),plane=$('#pl-plane'),L=path.getTotalLength();
         gsap.ticker.add(()=>{if(!on)return;const p=reduce?.55:((gsap.ticker.time*.09)%1),d=p*L,a=path.getPointAtLength(d),b=path.getPointAtLength(Math.min(L,d+2)),ang=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI;
           plane.setAttribute('transform','translate('+a.x.toFixed(1)+' '+a.y.toFixed(1)+') rotate('+ang.toFixed(1)+')');
