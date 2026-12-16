@@ -1305,6 +1305,10 @@ a:hover>.rl>span,a:focus-visible>.rl>span{transform:translateY(-100%)}
 .ct-form .fld::after{content:'';position:absolute;left:14px;right:14px;bottom:0;height:2px;border-radius:2px;background:linear-gradient(90deg,#f99d4e,#ee7a5f,#e93b6e);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .ct-form .fld:focus-within::after{transform:scaleX(1)}
 @media(hover:none){.fpv,.tr-layer{display:none}}
+.nav ul a[aria-current=page]{color:var(--orange-d);background:rgba(249,157,78,.1)}
+.sis-str-w{display:inline-block;white-space:nowrap}
+.sis-str-c{display:inline-block;transform-origin:50% 100%;will-change:transform}
+.ft2-word{padding-top:.18em;margin-top:calc(clamp(26px,3.4vw,48px) - .18em)}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -1330,26 +1334,25 @@ a:hover>.rl>span,a:focus-visible>.rl>span{transform:translateY(-100%)}
 <header class="nav glass">
   <a class="logo" href="#top" data-label="Top" aria-label="Systematic IT Solutions, home"><img src="assets/brand/logo-dark.webp" alt="Systematic IT Solutions" width="155" height="34"></a>
   <nav aria-label="Primary"><ul>
-    <li><a href="#services" data-label="Services" data-scramble-hover>Services</a></li>
-    <li><a href="#method" data-label="Method" data-scramble-hover>Method</a></li>
-    <li><a href="#work" data-label="Work" data-scramble-hover>Work</a></li>
-    <li><a href="#proof" data-label="Proof" data-scramble-hover>Proof</a></li>
-    <li><a href="#pricing" data-label="Pricing" data-scramble-hover>Pricing</a></li>
+    <li><a href="index.html" aria-current="page" data-label="Home">Home</a></li>
+    <li><a href="about.html" data-label="About">About Us</a></li>
+    <li><a href="services.html" data-label="Services">Services</a></li>
+    <li><a href="portfolio.html" data-label="Portfolio">Portfolio</a></li>
+    <li><a href="contact.html" data-label="Contact">Contact Us</a></li>
   </ul></nav>
   <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch to dark theme" aria-pressed="false"><svg class="i-sun" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
   <button class="nav-burger" id="navBurger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mmenu"><span></span><span></span></button>
-  <a class="btn grad sm magnetic" href="#contact" data-label="Talk to us">Let's talk <span class="arr">→</span></a>
+  <a class="btn grad sm magnetic" href="contact.html" data-label="Talk to us">Let's talk <span class="arr">→</span></a>
 </header>
 
 
 <div class="mmenu" id="mmenu" aria-hidden="true" data-lenis-prevent>
   <nav aria-label="Mobile">
-    <a href="#services" data-m="#services"><span>01</span>Services</a>
-    <a href="#method" data-m="#method"><span>02</span>Method</a>
-    <a href="portfolio.html"><span>03</span>Portfolio</a>
-    <a href="#proof" data-m="#proof"><span>04</span>Proof</a>
-    <a href="#pricing" data-m="#pricing"><span>05</span>Pricing</a>
-    <a href="#contact" data-m="#contact"><span>06</span>Contact</a>
+    <a href="index.html"><span>01</span>Home</a>
+    <a href="about.html"><span>02</span>About Us</a>
+    <a href="services.html"><span>03</span>Services</a>
+    <a href="portfolio.html"><span>04</span>Portfolio</a>
+    <a href="contact.html"><span>05</span>Contact Us</a>
   </nav>
   <div class="mm-foot"><a class="btn grad lg" href="tel:+16262170045">Call (626) 217-0045 <span class="arr">→</span></a><a class="mm-mail" href="mailto:info@systematicitsolutions.com">info@systematicitsolutions.com</a></div>
 </div>
@@ -1666,8 +1669,8 @@ a:hover>.rl>span,a:focus-visible>.rl>span{transform:translateY(-100%)}
   <div class="wrap">
     <div class="ft2-top">
       <div class="ft2-brand"><h3>Helping<br>start-ups<br>scale<br>&amp; grow.</h3><div class="ft-soc"><a href="https://www.facebook.com/profile.php?id=61588198123014" target="_blank" rel="noopener" aria-label="Facebook">f</a><a href="https://www.instagram.com/systematicitsolution/" target="_blank" rel="noopener" aria-label="Instagram">ig</a><a href="https://www.threads.com/@systematicitsolution" target="_blank" rel="noopener" aria-label="Threads">@</a><a href="https://www.linkedin.com/company/systematic-it-solutions/" target="_blank" rel="noopener" aria-label="LinkedIn">in</a><a href="https://www.pinterest.com/systematicitsolutions/" target="_blank" rel="noopener" aria-label="Pinterest">p</a><a href="https://www.trustpilot.com/review/systematicitsolutions.com" target="_blank" rel="noopener" aria-label="Trustpilot">&#9733;</a></div></div>
-      <div class="ft2-col"><h4><i style="background:#ee3b3b"></i>Quick links</h4><ul><li><a href="#impact" data-label="About">About Us</a></li><li><a href="portfolio.html" data-label="Portfolio">Our Projects</a></li><li><a href="#contact" data-label="Contact">Contact Us</a></li></ul></div>
-      <div class="ft2-col"><h4><i style="background:#3b82ee"></i>Services</h4><ul><li><a href="#services" data-label="Services">Digital Marketing</a></li><li><a href="#services" data-label="Services">Web Design &amp; Development</a></li><li><a href="#services" data-label="Services">AI Automation and Machine Learning</a></li><li><a href="#services" data-label="Services">Enterprise Solutions</a></li><li><a href="#services" data-label="Services">Mobile &amp; UI/UX</a></li></ul></div>
+      <div class="ft2-col"><h4><i style="background:#ee3b3b"></i>Quick links</h4><ul><li><a href="about.html" data-label="About">About Us</a></li><li><a href="portfolio.html" data-label="Portfolio">Our Projects</a></li><li><a href="contact.html" data-label="Contact">Contact Us</a></li></ul></div>
+      <div class="ft2-col"><h4><i style="background:#3b82ee"></i>Services</h4><ul><li><a href="services.html#s1" data-label="Services">Digital Marketing</a></li><li><a href="services.html#s2" data-label="Services">Web Design &amp; Development</a></li><li><a href="services.html#s3" data-label="Services">AI Automation and Machine Learning</a></li><li><a href="services.html#s4" data-label="Services">Enterprise Solutions</a></li><li><a href="services.html#s5" data-label="Services">Mobile &amp; UI/UX</a></li></ul></div>
       <div class="ft2-col"><h4><i style="background:#f99d4e"></i>Contact</h4><ul><li><a href="mailto:info@systematicitsolutions.com">info@systematicitsolutions.com</a></li><li><a href="tel:+16262170045">(626) 217-0045</a></li><li>2040 W Sierra Pl, Anaheim, CA 92801, USA</li></ul></div>
     </div>
     <div class="ft2-word" aria-hidden="true">Systematic IT Solutions</div>
@@ -2812,6 +2815,49 @@ a:hover>.rl>span,a:focus-visible>.rl>span{transform:translateY(-100%)}
     if(w){const fit=()=>{if(innerWidth<=700){w.style.fontSize='';return;}w.style.fontSize='100px';const box=w.parentElement.clientWidth*.96,cur=w.scrollWidth;if(cur>0)w.style.fontSize=Math.min(220,100*box/cur)+'px';};
       fit();addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('load',fit);setTimeout(fit,1200);}
     if(up)up.addEventListener('click',()=>{try{lenis?lenis.scrollTo(0,{duration:1.6}):scrollTo({top:0,behavior:'smooth'});}catch(e){scrollTo({top:0,behavior:'smooth'});}});
+  })();
+
+  /* ===== footer wordmark: letters stretch like pulled elastic near the cursor ===== */
+  (function(){
+    const t=$('.ft2-word');if(!t||reduce||!window.requestAnimationFrame)return;
+    const touch=matchMedia('(hover:none),(pointer:coarse)').matches;
+    const RADIUS=230,STRETCH=.95,SQUEEZE=.14,STIFF=.13,DAMP=.74;
+    const text=t.textContent.replace(/\s+/g,' ').trim();if(!text)return;
+    t.setAttribute('aria-label',text);t.textContent='';
+    const L=[];
+    text.split(' ').forEach((word,wi)=>{
+      if(wi)t.appendChild(document.createTextNode(' '));
+      const w=document.createElement('span');w.className='sis-str-w';w.setAttribute('aria-hidden','true');
+      [...word].forEach(ch=>{const e=document.createElement('span');e.className='sis-str-c';e.textContent=ch;w.appendChild(e);L.push({e,cx:0,cy:0,sy:1,vy:0,sx:1,vx:0,ty:1,tx:1});});
+      t.appendChild(w);
+    });
+    const measure=()=>{const b=t.getBoundingClientRect();L.forEach(l=>{const pv=l.e.style.transform;l.e.style.transform='none';const r=l.e.getBoundingClientRect();l.e.style.transform=pv;l.cx=r.left-b.left+r.width/2;l.cy=r.top-b.top+r.height/2;});};
+    let raf=0;
+    const frame=()=>{raf=0;let mv=false;
+      for(const l of L){
+        l.vy=(l.vy+(l.ty-l.sy)*STIFF)*DAMP;l.vx=(l.vx+(l.tx-l.sx)*STIFF)*DAMP;l.sy+=l.vy;l.sx+=l.vx;
+        if(Math.abs(l.ty-l.sy)>.0008||Math.abs(l.vy)>.0008||Math.abs(l.tx-l.sx)>.0008||Math.abs(l.vx)>.0008)mv=true;else{l.sy=l.ty;l.sx=l.tx;l.vy=l.vx=0;}
+        l.e.style.transform=(l.sy===1&&l.sx===1)?'':'scale('+l.sx.toFixed(4)+','+l.sy.toFixed(4)+')';
+      }
+      if(mv)raf=requestAnimationFrame(frame);};
+    const wake=()=>{if(!raf)raf=requestAnimationFrame(frame);};
+    const aim=(x,y)=>{const b=t.getBoundingClientRect(),mx=x-b.left,my=y-b.top;
+      L.forEach(l=>{const dx=mx-l.cx,dy=(my-l.cy)*1.4,d=Math.hypot(dx,dy);let f=d>=RADIUS?0:1-d/RADIUS;f=f*f*(3-2*f);l.ty=1+STRETCH*f;l.tx=1-SQUEEZE*f;});wake();};
+    const release=()=>{L.forEach(l=>{l.ty=1;l.tx=1;});wake();};
+    measure();addEventListener('resize',measure,{passive:true});
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(measure);
+    if(window.ResizeObserver)new ResizeObserver(measure).observe(t);
+    t.addEventListener('mouseenter',measure,{passive:true});
+    t.addEventListener('mousemove',e=>aim(e.clientX,e.clientY),{passive:true});
+    t.addEventListener('mouseleave',release,{passive:true});
+    t.addEventListener('touchstart',e=>{measure();aim(e.touches[0].clientX,e.touches[0].clientY);},{passive:true});
+    t.addEventListener('touchmove',e=>aim(e.touches[0].clientX,e.touches[0].clientY),{passive:true});
+    t.addEventListener('touchend',release,{passive:true});
+    /* touch screens: one stretch wave rolls through the name when it scrolls into view */
+    if(touch&&'IntersectionObserver' in window){let going=false;
+      new IntersectionObserver(en=>{if(!en[0].isIntersecting||going)return;going=true;measure();const w=t.getBoundingClientRect().width,t0=performance.now(),D=1700,R=RADIUS*.8;
+        (function step(now){const k=Math.min(1,(now-t0)/D),x=-R+k*(w+R*2);L.forEach(l=>{const d=Math.abs(x-l.cx);let f=d>=R?0:1-d/R;f=f*f*(3-2*f);l.ty=1+STRETCH*f;l.tx=1-SQUEEZE*f;});wake();if(k<1)requestAnimationFrame(step);else{release();going=false;}})(t0);
+      },{threshold:.6}).observe(t);}
   })();
 
   /* ===== cursor-driven image effects: trail in Impact, follow-preview on project names ===== */
