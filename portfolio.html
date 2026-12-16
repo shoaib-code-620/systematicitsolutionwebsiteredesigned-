@@ -1193,7 +1193,7 @@ footer.ft2{background:var(--paper);color:var(--ink);padding:clamp(56px,6vw,90px)
 footer.ft2 .wrap{position:relative;z-index:1}
 .ft2-top{display:grid;grid-template-columns:1.15fr .8fr 1.25fr 1.05fr;gap:clamp(24px,3vw,56px);align-items:start}
 .ft2-brand h3{font:600 clamp(2.6rem,4.6vw,4.4rem)/.98 var(--serif);letter-spacing:-.045em;color:var(--ink);max-width:none}
-.ft2 .ft-soc{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px;max-width:300px}
+.ft2 .ft-soc{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px;max-width:350px}
 .ft2 .ft-soc a{width:45px;height:45px;border-radius:50%;display:grid;place-items:center;background:#f1f1f1;color:var(--ink);font:700 14px var(--serif);transition:background .3s,color .3s,transform .3s}
 .ft2 .ft-soc a:hover{background:var(--ink);color:var(--paper);transform:translateY(-3px)}
 .ft2-col h4{display:flex;align-items:center;gap:9px;font:600 15px var(--sans);color:var(--ink);margin:6px 0 22px}
@@ -1254,6 +1254,12 @@ html .helix.hx-orig .hx-scan{opacity:.18}
 .sh4{display:none!important}
 .ft2-word{cursor:crosshair}
 .ft2 .ft-play{z-index:3}
+.ft2-word{white-space:nowrap;font-weight:800;letter-spacing:-.05em;line-height:1;max-width:none;margin:clamp(26px,3.4vw,48px) 0 clamp(10px,1.4vw,18px);text-wrap:nowrap;overflow:visible}
+.ft2-copy{margin:0}
+.ft2-up{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;margin:22px auto 0;border:0;background:#fff;color:var(--ink);box-shadow:0 2px 12px rgba(17,16,19,.16);cursor:pointer;transition:transform .3s,box-shadow .3s}
+.ft2-up:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(17,16,19,.22)}
+html[data-theme=dark] .ft2-up{background:rgba(255,255,255,.1);color:#f6f2f8;box-shadow:none}
+@media(max-width:700px){.ft2-word{white-space:normal;text-wrap:balance;font-size:clamp(3rem,15vw,5rem)}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
 /* ============ portfolio page ============ */
@@ -1434,13 +1440,14 @@ html[data-theme=dark] .pp-cta .btn:not(.grad){background:#f6f2f8;color:#111013}
 <footer class="ft2">
   <div class="wrap">
     <div class="ft2-top">
-      <div class="ft2-brand"><h3>Helping<br>start-ups<br>scale<br>&amp; grow.</h3><div class="ft-soc"><a href="https://www.facebook.com/profile.php?id=61588198123014" target="_blank" rel="noopener" aria-label="Facebook">f</a><a href="https://www.instagram.com/systematicitsolution/" target="_blank" rel="noopener" aria-label="Instagram">ig</a><a href="https://www.threads.com/@systematicitsolution" target="_blank" rel="noopener" aria-label="Threads">@</a><a href="https://www.linkedin.com/company/systematic-it-solutions/" target="_blank" rel="noopener" aria-label="LinkedIn">in</a><a href="https://www.pinterest.com/systematicitsolutions/" target="_blank" rel="noopener" aria-label="Pinterest">p</a></div></div>
+      <div class="ft2-brand"><h3>Helping<br>start-ups<br>scale<br>&amp; grow.</h3><div class="ft-soc"><a href="https://www.facebook.com/profile.php?id=61588198123014" target="_blank" rel="noopener" aria-label="Facebook">f</a><a href="https://www.instagram.com/systematicitsolution/" target="_blank" rel="noopener" aria-label="Instagram">ig</a><a href="https://www.threads.com/@systematicitsolution" target="_blank" rel="noopener" aria-label="Threads">@</a><a href="https://www.linkedin.com/company/systematic-it-solutions/" target="_blank" rel="noopener" aria-label="LinkedIn">in</a><a href="https://www.pinterest.com/systematicitsolutions/" target="_blank" rel="noopener" aria-label="Pinterest">p</a><a href="https://www.trustpilot.com/review/systematicitsolutions.com" target="_blank" rel="noopener" aria-label="Trustpilot">&#9733;</a></div></div>
       <div class="ft2-col"><h4><i style="background:#ee3b3b"></i>Quick links</h4><ul><li><a href="index.html#impact" data-label="About">About Us</a></li><li><a href="portfolio.html" data-label="Portfolio">Our Projects</a></li><li><a href="index.html#contact" data-label="Contact">Contact Us</a></li></ul></div>
       <div class="ft2-col"><h4><i style="background:#3b82ee"></i>Services</h4><ul><li><a href="index.html#services" data-label="Services">Digital Marketing</a></li><li><a href="index.html#services" data-label="Services">Web Design &amp; Development</a></li><li><a href="index.html#services" data-label="Services">AI Automation and Machine Learning</a></li><li><a href="index.html#services" data-label="Services">Enterprise Solutions</a></li><li><a href="index.html#services" data-label="Services">Mobile &amp; UI/UX</a></li></ul></div>
       <div class="ft2-col"><h4><i style="background:#f99d4e"></i>Contact</h4><ul><li><a href="mailto:info@systematicitsolutions.com">info@systematicitsolutions.com</a></li><li><a href="tel:+16262170045">(626) 217-0045</a></li><li>2040 W Sierra Pl, Anaheim, CA 92801, USA</li></ul></div>
     </div>
     <div class="ft2-word" aria-hidden="true">Systematic IT Solutions</div>
     <p class="ft2-copy">&copy; 2026 <strong>Systematic IT Solutions</strong>. All rights reserved.</p>
+    <button class="ft2-up" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
   </div>
 </footer>
 <div class="pp-lb" id="ppLb" data-lenis-prevent role="dialog" aria-modal="true" aria-label="Screenshot viewer"><button class="x" aria-label="Close">✕</button><button class="pv" aria-label="Previous">←</button><button class="nx" aria-label="Next">→</button><img alt=""></div>
