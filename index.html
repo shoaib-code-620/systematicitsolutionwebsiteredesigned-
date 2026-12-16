@@ -1264,6 +1264,31 @@ html[data-theme=dark] .ft2-up{background:rgba(255,255,255,.1);color:#f6f2f8;box-
 .ct-direct{margin-top:clamp(22px,3vh,40px)}
 .ct-direct a{font-size:clamp(1.3rem,min(2.2vw,3.6vh),2.1rem)}
 @media(max-width:1000px){.contact h2{font-size:clamp(2.6rem,10vw,4.6rem)}}
+/* services: editorial index */
+.svx{list-style:none;margin:0;padding:0;border-top:1px solid rgba(255,255,255,.16)}
+.svx-row{position:relative;border-bottom:1px solid rgba(255,255,255,.16)}
+.svx-row::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,#f99d4e,#ee7a5f,#e93b6e);transform:scaleX(0);transform-origin:left;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.svx-row:hover::after,.svx-row:focus-within::after{transform:scaleX(1)}
+.svx-link{display:grid;grid-template-columns:clamp(46px,6vw,84px) minmax(0,1.25fr) minmax(0,1fr) 56px;gap:clamp(14px,3vw,48px);align-items:center;padding:clamp(24px,3.6vw,46px) 0;color:#fff;transition:padding .45s cubic-bezier(.2,.8,.2,1)}
+.svx-n{font:500 13px var(--mono);letter-spacing:.14em;color:#8e8896;transition:color .3s}
+.svx-t h3{font:600 clamp(1.7rem,3.3vw,3.1rem)/1.04 var(--serif);letter-spacing:-.02em;margin:0;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.svx-tags{display:block;margin-top:12px;font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#8e8896}
+.svx-d p{margin:0;color:#b5afbd;font-size:15px;line-height:1.6;max-width:430px}
+.svx-go{justify-self:end;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);color:#fff;transition:background .35s,color .35s,box-shadow .35s,transform .45s cubic-bezier(.2,.8,.2,1)}
+.svx-row:hover .svx-t h3,.svx-link:focus-visible .svx-t h3{transform:translateX(14px)}
+.svx-row:hover .svx-n{color:#f99d4e}
+.svx-row:hover .svx-go,.svx-link:focus-visible .svx-go{background:#fff;color:#111013;box-shadow:none;transform:rotate(45deg)}
+.svx-proof{position:absolute;right:calc(56px + clamp(14px,3vw,48px));bottom:clamp(8px,1.2vw,14px);font:500 11px var(--mono);letter-spacing:.06em;color:#19a9b0;opacity:0}
+.svx-row:hover .svx-proof{opacity:1}
+@media(max-width:900px){
+.svx-link{grid-template-columns:40px 1fr 44px;grid-template-areas:"n t g" ". d d";row-gap:14px;padding:26px 0}
+.svx-n{grid-area:n}.svx-t{grid-area:t}.svx-d{grid-area:d}.svx-go{grid-area:g;width:44px;height:44px}
+.svx-d p{max-width:none}
+.svx-proof{position:static;display:block;opacity:1;margin:-12px 0 22px 54px}
+.svx-row:hover .svx-t h3{transform:none}
+}
+/* outlined numerals: hide the inner contour overlaps of the variable font */
+.m-n{color:var(--paper);paint-order:stroke fill;-webkit-text-stroke-width:1.6px}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -1386,32 +1411,14 @@ html[data-theme=dark] .ft2-up{background:rgba(255,255,255,.1);color:#f6f2f8;box-
       <div><p class="label" data-reveal>Services</p><h2 data-split style="margin-top:20px">Everything that makes <em>the phone ring.</em></h2></div>
       <p data-reveal>Five core service lines, one team. Local businesses don't need a "digital ecosystem". They need to show up on the map, in the AI answer, and on a site that loads before the caller gives up.</p>
     </div>
-    <div class="bento">
-      <article class="tile t1 spot" data-in data-tile>
-        <div class="mappack"><div class="mp mp-you"><b>1</b><span>Your business</span><em>★ 5.0 <small>(51)</small></em></div><div class="mp mp-a"><b>2</b><span>Competitor A</span><em>★ 4.7 <small>(493)</small></em></div><div class="mp mp-b"><b>3</b><span>Competitor B</span><em>★ 4.4 <small>(281)</small></em></div></div>
-        <div class="t-copy"><h3>Local SEO &amp; Google Business Profile</h3><p>Profile build-out, citations, service-area pages and a review strategy, all aimed at the searches that end in a phone call. Even against rivals with ten times the reviews.</p><div class="t-tags"><i>Map Pack</i><i>AI Overview</i><i>Citations</i></div></div>
-      </article>
-      <article class="tile t2 spot" data-in data-tile>
-        <div class="bmock"><div class="dots"><i></i><i></i><i></i></div><div class="skel-line"></div><div class="skel-line"></div><div class="skel-line"></div><div class="skel-line"></div></div>
-        <div class="t-copy"><h3>Web Design &amp; Development</h3><p>Design, development and UX. Fast, mobile-first builds on WordPress, WooCommerce and Shopify.</p></div>
-      </article>
-      <article class="tile t3 spot" data-in data-tile>
-        <div class="bars"><i style="height:30%"></i><i style="height:46%"></i><i style="height:58%"></i><i style="height:74%"></i><i style="height:100%"></i></div>
-        <div class="t-copy"><h3>Digital Marketing</h3><p>SEO, PPC, social and email.</p></div>
-      </article>
-      <article class="tile t4 spot" data-in data-tile>
-        <div class="chat"><span class="q">Best towing near me?</span><span class="typing"><i></i><i></i><i></i></span><span class="a">…Amar Towing, West Covina.</span></div>
-        <div class="t-copy"><h3>AI Automation &amp; ML</h3><p>AI, ML, NLP and vision.</p></div>
-      </article>
-      <article class="tile t5 spot" data-in data-tile>
-        <div class="phone" aria-hidden="true"><div class="top"></div><i></i><i></i><i></i></div>
-        <div class="t-copy"><h3>Mobile &amp; UI/UX</h3><p>iOS, Android and Figma-first interface design, built so people actually enjoy using it.</p></div>
-      </article>
-      <article class="tile t6 spot" data-in data-tile>
-        <svg class="spark" viewBox="0 0 300 90" preserveAspectRatio="none" aria-hidden="true"><path class="area" d="M0 80 C 40 78, 60 70, 90 62 S 140 58, 170 40 S 240 24, 300 6 L300 90 L0 90Z"/><path pathLength="1" d="M0 80 C 40 78, 60 70, 90 62 S 140 58, 170 40 S 240 24, 300 6"/></svg>
-        <div class="t-copy"><h3>Enterprise Solutions</h3><p>Cloud, CRM and DevOps that scale with you, with reporting pulled straight from your live dashboards, never vanity charts.</p></div>
-      </article>
-    </div>
+    <ol class="svx">
+      <li class="svx-row"><a class="svx-link" href="#contact"><span class="svx-n">01</span><span class="svx-t"><h3>Local SEO &amp; Google Business Profile</h3><span class="svx-tags">Map Pack &middot; AI Overview &middot; Citations</span></span><span class="svx-d"><p>Profile build-out, citations, service-area pages and a review strategy, all aimed at the searches that end in a phone call. Even against rivals with ten times the reviews.</p></span><span class="svx-go"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a><a class="svx-proof" href="#proof">Sam Handyman: 5,051 profile interactions</a></li>
+      <li class="svx-row"><a class="svx-link" href="#contact"><span class="svx-n">02</span><span class="svx-t"><h3>Web Design &amp; Development</h3><span class="svx-tags">WordPress &middot; WooCommerce &middot; Shopify</span></span><span class="svx-d"><p>Design, development and UX. Fast, mobile-first builds on WordPress, WooCommerce and Shopify.</p></span><span class="svx-go"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></li>
+      <li class="svx-row"><a class="svx-link" href="#contact"><span class="svx-n">03</span><span class="svx-t"><h3>Digital Marketing</h3><span class="svx-tags">SEO &middot; PPC &middot; Social &middot; Email</span></span><span class="svx-d"><p>SEO, PPC, social and email.</p></span><span class="svx-go"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></li>
+      <li class="svx-row"><a class="svx-link" href="#contact"><span class="svx-n">04</span><span class="svx-t"><h3>AI Automation &amp; ML</h3><span class="svx-tags">AI &middot; ML &middot; NLP &middot; Vision</span></span><span class="svx-d"><p>AI, ML, NLP and vision.</p></span><span class="svx-go"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></li>
+      <li class="svx-row"><a class="svx-link" href="#contact"><span class="svx-n">05</span><span class="svx-t"><h3>Mobile &amp; UI/UX</h3><span class="svx-tags">iOS &middot; Android &middot; Figma</span></span><span class="svx-d"><p>iOS, Android and Figma-first interface design, built so people actually enjoy using it.</p></span><span class="svx-go"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></li>
+      <li class="svx-row"><a class="svx-link" href="#contact"><span class="svx-n">06</span><span class="svx-t"><h3>Enterprise Solutions</h3><span class="svx-tags">Cloud &middot; CRM &middot; DevOps</span></span><span class="svx-d"><p>Cloud, CRM and DevOps that scale with you, with reporting pulled straight from your live dashboards, never vanity charts.</p></span><span class="svx-go"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></li>
+    </ol>
   </div>
 </section>
 
